@@ -1,0 +1,1338 @@
+{
+  "schema_version": "3.0.0",
+  "experiment": "v300_core4_pipelines_time_weighted_ubm_and_pi5_compute",
+  "generated_utc": "2026-12-21T19:30:59Z",
+  "is_real_ubm": true,
+  "zero_nan_verified": true,
+  "core4_methods": [
+    "raw_bp",
+    "always_on_rls",
+    "online_fastica",
+    "event_gated_og_rls"
+  ],
+  "encoder_provenance": {
+    "encoder_backend": "facebook/universal-brain-base",
+    "is_real_ubm": true,
+    "ubm_attempt_error": null,
+    "hf_repo_id": "facebook/universal-brain-base",
+    "hf_revision": "821039809dcd3560e2524cf76dc14017cc3c4e32",
+    "safetensors_sha256": "43ff00ec3aa96ea2756def8be94512de01d24df99c53ed02903253e7ef3aad83",
+    "safetensors_size_bytes": 521567528,
+    "config_present": true,
+    "architecture": "ConvStackPatchCnn (4x Conv1d+GroupNorm+GELU -> Linear 256->768) + 3D MNI305 Fourier ChannelPositionEmbeddings + TimeInSeconds (center=0.25s) + EEG modality embedding + 4 register tokens + 12-layer TitanTransformer (d=768, h=12, SwiGLU=2048, RMSNorm, non-causal SDPA)",
+    "embedding_dim": 768,
+    "pooling": "mean over 64 spatial channel tokens per 0.5 s patch",
+    "input_formatting": {
+      "target_fs_hz": 200.0,
+      "patch_duration_sec": 0.5,
+      "samples_per_patch_500hz": 250,
+      "samples_per_patch_200hz": 100,
+      "resampling": "per-patch polyphase resample_poly(up=2, down=5) from 500 Hz to 200 Hz",
+      "scaling": "per-channel RobustScaler (median/IQR) calibrated on clean/fixation reference, clipped to [-20, +20]",
+      "channel_coordinates": "64-ch standard 10-10 MNI305 RAS coordinates in metres (R=0.085 m)"
+    },
+    "torch_version": "2.16.0+cpu",
+    "torch_num_threads": 2,
+    "load_time_sec": 3.1129931770265102,
+    "loaded_eeg_tensors": 132,
+    "total_checkpoint_tensors": 194,
+    "active_eeg_encoder_params": 85371520,
+    "total_multimodal_checkpoint_params": 130386368
+  },
+  "wall_clock_sec": {
+    "semi_synthetic": 488.0,
+    "real_eegeyenet": 888.956,
+    "pi5_profiler": 8.877,
+    "total": 1391.23
+  },
+  "semi_synthetic": {
+    "data_tier": "deterministic_semi_synthetic_ground_truth",
+    "n_trials": 20,
+    "seeds": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119
+    ],
+    "duration_sec_per_trial": 45.0,
+    "sampling_rate_hz": 500.0,
+    "empirical_time_fractions": {
+      "w_quiet": {
+        "mean": 0.48678762243989315,
+        "std": 0.0017990639219725628,
+        "median": 0.4857524487978629,
+        "min": 0.4857524487978629,
+        "max": 0.49207479964381123,
+        "n": 20
+      },
+      "w_blink": {
+        "mean": 0.10908281389136243,
+        "std": 0.0,
+        "median": 0.10908281389136243,
+        "min": 0.10908281389136243,
+        "max": 0.10908281389136243,
+        "n": 20
+      },
+      "w_tail": {
+        "mean": 0.4041295636687445,
+        "std": 0.0017990639219725771,
+        "median": 0.40516473731077474,
+        "min": 0.39884238646482634,
+        "max": 0.40516473731077474,
+        "n": 20
+      },
+      "mean_sum_check": 1.0
+    },
+    "patch_counts": {
+      "quiet_fixation": 60,
+      "blink_core": 60,
+      "tail_early": 40,
+      "tail_late": 40
+    },
+    "methods": {
+      "raw_bp": {
+        "signal_metrics": {
+          "frontal_quiet_distortion_pct": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 20
+          },
+          "frontal_quiet_rmse_uv": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 20
+          },
+          "all64_quiet_distortion_pct": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 20
+          },
+          "frontal_core_rmse_uv": {
+            "mean": 27.223176639943063,
+            "std": 1.3388016741648798,
+            "median": 27.355472652093546,
+            "min": 24.736365522599776,
+            "max": 29.230194421912433,
+            "n": 20
+          },
+          "frontal_core_att_db": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 20
+          },
+          "frontal_tail_rmse_uv": {
+            "mean": 8.905537824759914,
+            "std": 0.6974040194513944,
+            "median": 8.930549956091946,
+            "min": 8.07971892526692,
+            "max": 10.833951589704068,
+            "n": 20
+          },
+          "frontal_tail_att_db": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 20
+          },
+          "frontal_boundary_jump_uv": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 20
+          },
+          "active_filter_duty_cycle_pct": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 20
+          }
+        },
+        "ubm_metrics": {
+          "quiet_vs_raw_bp": {
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 20
+          },
+          "quiet_vs_clean_gt": {
+            "mean": 0.9998529105608276,
+            "std": 7.329425680265609e-05,
+            "median": 0.9998573559611907,
+            "min": 0.9996030744713257,
+            "max": 0.9999381335101477,
+            "n": 20
+          },
+          "blink_core_vs_clean_gt": {
+            "mean": 0.9303504367299643,
+            "std": 0.008739987349607731,
+            "median": 0.9321198910310031,
+            "min": 0.9067825946971774,
+            "max": 0.9415341157461189,
+            "n": 20
+          },
+          "tail_combined_vs_clean_gt": {
+            "mean": 0.9896053874947512,
+            "std": 0.0030979729374192924,
+            "median": 0.9894808669361979,
+            "min": 0.9816298917792453,
+            "max": 0.9958549209852253,
+            "n": 20
+          },
+          "session_weighted_vs_clean_gt": {
+            "mean": 0.9881295379342024,
+            "std": 0.0019135438425296673,
+            "median": 0.9880404237322934,
+            "min": 0.9840293776677873,
+            "max": 0.9916637324419965,
+            "n": 20
+          },
+          "quiet_max_abs_emb_diff_vs_raw": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 20
+          }
+        }
+      },
+      "always_on_rls": {
+        "signal_metrics": {
+          "frontal_quiet_distortion_pct": {
+            "mean": 13.354033639524184,
+            "std": 5.6624556316692365,
+            "median": 11.674022107063053,
+            "min": 7.662168130268417,
+            "max": 31.331365846833584,
+            "n": 20
+          },
+          "frontal_quiet_rmse_uv": {
+            "mean": 4.167979681951936,
+            "std": 0.20389758084375792,
+            "median": 4.18422747090969,
+            "min": 3.7063357558650303,
+            "max": 4.493332806807016,
+            "n": 20
+          },
+          "all64_quiet_distortion_pct": {
+            "mean": 16.086114293503393,
+            "std": 4.4061794934846255,
+            "median": 16.44226792749022,
+            "min": 8.425212496141828,
+            "max": 22.42050848870713,
+            "n": 20
+          },
+          "frontal_core_rmse_uv": {
+            "mean": 5.918041479820684,
+            "std": 0.32984963316611876,
+            "median": 5.880027797897178,
+            "min": 5.348984539535536,
+            "max": 6.510341872489269,
+            "n": 20
+          },
+          "frontal_core_att_db": {
+            "mean": 13.257910811023773,
+            "std": 0.5495653621976926,
+            "median": 13.15676716328378,
+            "min": 12.244115182298662,
+            "max": 14.272250098265202,
+            "n": 20
+          },
+          "frontal_tail_rmse_uv": {
+            "mean": 4.257141645669981,
+            "std": 0.222528959545068,
+            "median": 4.197121568172376,
+            "min": 3.917055584867638,
+            "max": 4.792489245665839,
+            "n": 20
+          },
+          "frontal_tail_att_db": {
+            "mean": 6.397751763625129,
+            "std": 0.6815590594990036,
+            "median": 6.259008253278802,
+            "min": 5.321273728731598,
+            "max": 8.270972290735596,
+            "n": 20
+          },
+          "frontal_boundary_jump_uv": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 20
+          },
+          "active_filter_duty_cycle_pct": {
+            "mean": 100.0,
+            "std": 0.0,
+            "median": 100.0,
+            "min": 100.0,
+            "max": 100.0,
+            "n": 20
+          }
+        },
+        "ubm_metrics": {
+          "quiet_vs_raw_bp": {
+            "mean": 0.9838027645468873,
+            "std": 0.009676613815210467,
+            "median": 0.9835518178012064,
+            "min": 0.9638033238126775,
+            "max": 0.9968140918244632,
+            "n": 20
+          },
+          "quiet_vs_clean_gt": {
+            "mean": 0.984004745930678,
+            "std": 0.009618305420571112,
+            "median": 0.9835958219933656,
+            "min": 0.9640071179475168,
+            "max": 0.9970656173464322,
+            "n": 20
+          },
+          "blink_core_vs_clean_gt": {
+            "mean": 0.9207320180690463,
+            "std": 0.015356700621716183,
+            "median": 0.9194071245564748,
+            "min": 0.8894068670756793,
+            "max": 0.950867790299172,
+            "n": 20
+          },
+          "tail_combined_vs_clean_gt": {
+            "mean": 0.9838346638122969,
+            "std": 0.006018997596414894,
+            "median": 0.985721018568603,
+            "min": 0.9721245152670625,
+            "max": 0.9923531663801932,
+            "n": 20
+          },
+          "session_weighted_vs_clean_gt": {
+            "mean": 0.977035529106673,
+            "std": 0.005345428421551346,
+            "median": 0.9768520651188024,
+            "min": 0.9678355006424624,
+            "max": 0.9875785900416715,
+            "n": 20
+          },
+          "quiet_max_abs_emb_diff_vs_raw": {
+            "mean": 0.645071878656745,
+            "std": 0.27073352189419175,
+            "median": 0.6469638645648956,
+            "min": 0.21491871029138565,
+            "max": 1.0993285179138184,
+            "n": 20
+          }
+        }
+      },
+      "online_fastica": {
+        "signal_metrics": {
+          "frontal_quiet_distortion_pct": {
+            "mean": 27.7713636439842,
+            "std": 12.012123634495014,
+            "median": 24.535131230539164,
+            "min": 10.818622279675468,
+            "max": 52.21098757573985,
+            "n": 20
+          },
+          "frontal_quiet_rmse_uv": {
+            "mean": 2.964624276916804,
+            "std": 0.23389005723875345,
+            "median": 3.011527273937964,
+            "min": 2.5512643267477486,
+            "max": 3.434169518667212,
+            "n": 20
+          },
+          "all64_quiet_distortion_pct": {
+            "mean": 11.474631850724872,
+            "std": 3.8239529135040407,
+            "median": 10.916772267553597,
+            "min": 6.18522839760127,
+            "max": 19.249167181632416,
+            "n": 20
+          },
+          "frontal_core_rmse_uv": {
+            "mean": 6.039613922823299,
+            "std": 0.7821341060960769,
+            "median": 5.887671789046182,
+            "min": 4.525729282990884,
+            "max": 7.789032909531375,
+            "n": 20
+          },
+          "frontal_core_att_db": {
+            "mean": 13.13735302566864,
+            "std": 0.9881051964346147,
+            "median": 13.291964698973597,
+            "min": 11.253227624588096,
+            "max": 15.170330660425247,
+            "n": 20
+          },
+          "frontal_tail_rmse_uv": {
+            "mean": 4.569120657285266,
+            "std": 0.6495362274884409,
+            "median": 4.449124316069024,
+            "min": 3.6290229145456245,
+            "max": 6.248660561237518,
+            "n": 20
+          },
+          "frontal_tail_att_db": {
+            "mean": 5.85063528894384,
+            "std": 0.9370651610685693,
+            "median": 5.821339526433411,
+            "min": 3.4849051670601443,
+            "max": 7.050490216418979,
+            "n": 20
+          },
+          "frontal_boundary_jump_uv": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 20
+          },
+          "active_filter_duty_cycle_pct": {
+            "mean": 100.0,
+            "std": 0.0,
+            "median": 100.0,
+            "min": 100.0,
+            "max": 100.0,
+            "n": 20
+          }
+        },
+        "ubm_metrics": {
+          "quiet_vs_raw_bp": {
+            "mean": 0.994255776372802,
+            "std": 0.0031009910865829344,
+            "median": 0.9953928074558298,
+            "min": 0.9848446728250649,
+            "max": 0.9978928007545255,
+            "n": 20
+          },
+          "quiet_vs_clean_gt": {
+            "mean": 0.9942787606072534,
+            "std": 0.003045936094651727,
+            "median": 0.9955666312485445,
+            "min": 0.9850279448556188,
+            "max": 0.9978707810681996,
+            "n": 20
+          },
+          "blink_core_vs_clean_gt": {
+            "mean": 0.9669273473073383,
+            "std": 0.01107459964141571,
+            "median": 0.9676115060212318,
+            "min": 0.9413483467161202,
+            "max": 0.9849463755028394,
+            "n": 20
+          },
+          "tail_combined_vs_clean_gt": {
+            "mean": 0.9900588364068689,
+            "std": 0.00547800861287908,
+            "median": 0.9924259848851722,
+            "min": 0.9773751931110493,
+            "max": 0.9953900144693169,
+            "n": 20
+          },
+          "session_weighted_vs_clean_gt": {
+            "mean": 0.989590265526416,
+            "std": 0.0036881077898835006,
+            "median": 0.9905850512897345,
+            "min": 0.9800319404394395,
+            "max": 0.9941602642788434,
+            "n": 20
+          },
+          "quiet_max_abs_emb_diff_vs_raw": {
+            "mean": 0.3289278466254473,
+            "std": 0.13554317270979555,
+            "median": 0.2840871140360832,
+            "min": 0.16249948740005493,
+            "max": 0.6995711326599121,
+            "n": 20
+          }
+        }
+      },
+      "event_gated_og_rls": {
+        "signal_metrics": {
+          "frontal_quiet_distortion_pct": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 20
+          },
+          "frontal_quiet_rmse_uv": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 20
+          },
+          "all64_quiet_distortion_pct": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 20
+          },
+          "frontal_core_rmse_uv": {
+            "mean": 5.37601015365014,
+            "std": 0.43595085274968176,
+            "median": 5.3313604762228195,
+            "min": 4.508610529830645,
+            "max": 6.187573922176352,
+            "n": 20
+          },
+          "frontal_core_att_db": {
+            "mean": 14.107182929811469,
+            "std": 0.7326724429679056,
+            "median": 14.192678282020273,
+            "min": 12.798439085848104,
+            "max": 15.706122389172648,
+            "n": 20
+          },
+          "frontal_tail_rmse_uv": {
+            "mean": 3.5852344225734862,
+            "std": 0.43248622030389616,
+            "median": 3.5182021663857292,
+            "min": 2.6047833583803706,
+            "max": 4.290559988682893,
+            "n": 20
+          },
+          "frontal_tail_att_db": {
+            "mean": 7.940930712823234,
+            "std": 1.3055064626562476,
+            "median": 7.752563883944137,
+            "min": 5.768362381674138,
+            "max": 10.392692286429789,
+            "n": 20
+          },
+          "frontal_boundary_jump_uv": {
+            "mean": 1.5727838421680487,
+            "std": 0.0874741542133763,
+            "median": 1.5443445227491037,
+            "min": 1.4537602718482245,
+            "max": 1.7487765309612275,
+            "n": 20
+          },
+          "active_filter_duty_cycle_pct": {
+            "mean": 32.28072128227961,
+            "std": 2.8863337651006673,
+            "median": 32.693677649154054,
+            "min": 27.23953695458593,
+            "max": 37.3820124666073,
+            "n": 20
+          }
+        },
+        "ubm_metrics": {
+          "quiet_vs_raw_bp": {
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 20
+          },
+          "quiet_vs_clean_gt": {
+            "mean": 0.9998529105608276,
+            "std": 7.329425680265609e-05,
+            "median": 0.9998573559611907,
+            "min": 0.9996030744713257,
+            "max": 0.9999381335101477,
+            "n": 20
+          },
+          "blink_core_vs_clean_gt": {
+            "mean": 0.9579200738190099,
+            "std": 0.01078596636667347,
+            "median": 0.9579329330662585,
+            "min": 0.9396295185440345,
+            "max": 0.974341312002966,
+            "n": 20
+          },
+          "tail_combined_vs_clean_gt": {
+            "mean": 0.9957580136428372,
+            "std": 0.00394765100542628,
+            "median": 0.9961470882033419,
+            "min": 0.9802647911916483,
+            "max": 0.99916068153783,
+            "n": 20
+          },
+          "session_weighted_vs_clean_gt": {
+            "mean": 0.9936278722804415,
+            "std": 0.002037354650472604,
+            "median": 0.9937056909132689,
+            "min": 0.9872669211061014,
+            "max": 0.9965575107072108,
+            "n": 20
+          },
+          "quiet_max_abs_emb_diff_vs_raw": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 20
+          }
+        },
+        "gate_detection_metrics": {
+          "quiet_fp_rate_pct": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 20
+          },
+          "blink_recall": {
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 20
+          },
+          "blink_precision": {
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 20
+          },
+          "blink_f1": {
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 20
+          }
+        }
+      }
+    }
+  },
+  "real_eegeyenet": {
+    "data_tier": "real_open_access_eegeyenet",
+    "cohort_provenance": {
+      "total_downloaded_files": 25,
+      "excluded_duplicate_subject_ids": [
+        "AH1"
+      ],
+      "n_unique_subjects_fixation": 24,
+      "n_blink_bearing_subjects": 23,
+      "zero_blink_subject_ids": [
+        "AE8"
+      ]
+    },
+    "empirical_time_fractions": {
+      "w_quiet": {
+        "mean": 0.8257485733710453,
+        "std": 0.17969269238860328,
+        "median": 0.8768707743537947,
+        "min": 0.2597317738536681,
+        "max": 1.0,
+        "n": 24
+      },
+      "w_blink": {
+        "mean": 0.039934831901310364,
+        "std": 0.040222548911406336,
+        "median": 0.02823136943124442,
+        "min": 0.0,
+        "max": 0.165607592662169,
+        "n": 24
+      },
+      "w_tail": {
+        "mean": 0.1343165947276443,
+        "std": 0.13963603537418254,
+        "median": 0.09489785621496093,
+        "min": 0.0,
+        "max": 0.5746606334841629,
+        "n": 24
+      },
+      "mean_sum_check": 1.0
+    },
+    "patch_counts": {
+      "quiet_fixation": 72,
+      "blink_core": 56,
+      "tail_early": 39,
+      "tail_late": 40
+    },
+    "methods": {
+      "raw_bp": {
+        "signal_metrics": {
+          "frontal_quiet_distortion_pct": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 24
+          },
+          "frontal_quiet_rmse_uv": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 24
+          },
+          "all64_quiet_distortion_pct": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 24
+          },
+          "active_filter_duty_cycle_pct": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 24
+          },
+          "frontal_blink_to_fix_rms_ratio": {
+            "mean": 2.7731963696668616,
+            "std": 0.8720900924167457,
+            "median": 2.499465591059211,
+            "min": 1.4009307197900056,
+            "max": 4.608192294243814,
+            "n": 23
+          },
+          "frontal_tail_to_fix_rms_ratio": {
+            "mean": 1.3518404398804074,
+            "std": 0.4306407335744455,
+            "median": 1.252791313274578,
+            "min": 0.6826776547136666,
+            "max": 2.656611852043513,
+            "n": 23
+          },
+          "frontal_core_rms_reduction_db": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 23
+          },
+          "frontal_tail_rms_reduction_db": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 23
+          },
+          "frontal_boundary_jump_uv": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 23
+          }
+        },
+        "ubm_metrics": {
+          "quiet_vs_raw_bp": {
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 24
+          },
+          "session_weighted_ubm_cosine": {
+            "mean": 0.9867590733849995,
+            "std": 0.013542952484914647,
+            "median": 0.9929870650138752,
+            "min": 0.948609159613214,
+            "max": 1.0,
+            "n": 24
+          },
+          "quiet_max_abs_emb_diff_vs_raw": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 24
+          },
+          "blink_core_vs_fix_centroid": {
+            "mean": 0.870226123331473,
+            "std": 0.0438490155647482,
+            "median": 0.8770706593717144,
+            "min": 0.7642432614126369,
+            "max": 0.9432049898751717,
+            "n": 23
+          },
+          "tail_combined_vs_fix_centroid": {
+            "mean": 0.93816482300856,
+            "std": 0.01813852069241018,
+            "median": 0.9443971884298497,
+            "min": 0.903215816945676,
+            "max": 0.961831542951204,
+            "n": 23
+          },
+          "session_weighted_ubm_cosine_blink_subjs": {
+            "mean": 0.9861833809234777,
+            "std": 0.01354373569880427,
+            "median": 0.9925077082838212,
+            "min": 0.948609159613214,
+            "max": 0.9990825489429381,
+            "n": 23
+          }
+        }
+      },
+      "always_on_rls": {
+        "signal_metrics": {
+          "frontal_quiet_distortion_pct": {
+            "mean": 28.445457951713067,
+            "std": 4.2820010995088476,
+            "median": 28.5898153179477,
+            "min": 18.935851586707336,
+            "max": 41.890353440748605,
+            "n": 24
+          },
+          "frontal_quiet_rmse_uv": {
+            "mean": 12.021521297126716,
+            "std": 1.880672100935555,
+            "median": 11.960277723793332,
+            "min": 7.99730828919948,
+            "max": 16.24985420010345,
+            "n": 24
+          },
+          "all64_quiet_distortion_pct": {
+            "mean": 23.359409924776287,
+            "std": 2.698087525974148,
+            "median": 23.417482392532587,
+            "min": 17.179759263392633,
+            "max": 28.944630408903276,
+            "n": 24
+          },
+          "active_filter_duty_cycle_pct": {
+            "mean": 100.0,
+            "std": 0.0,
+            "median": 100.0,
+            "min": 100.0,
+            "max": 100.0,
+            "n": 24
+          },
+          "frontal_blink_to_fix_rms_ratio": {
+            "mean": 1.1717142310919246,
+            "std": 0.4742363054824917,
+            "median": 1.004130932757655,
+            "min": 0.7436388227378258,
+            "max": 2.9865885308047697,
+            "n": 23
+          },
+          "frontal_tail_to_fix_rms_ratio": {
+            "mean": 0.6151895760966954,
+            "std": 0.22629009850598855,
+            "median": 0.5630161685595746,
+            "min": 0.4294733205623642,
+            "max": 1.5062750190692769,
+            "n": 23
+          },
+          "frontal_core_rms_reduction_db": {
+            "mean": 7.559392094306764,
+            "std": 1.7964007348105986,
+            "median": 7.773022446020379,
+            "min": 3.723081780017055,
+            "max": 10.318672912219657,
+            "n": 23
+          },
+          "frontal_tail_rms_reduction_db": {
+            "mean": 6.860395234708058,
+            "std": 1.9119675898680306,
+            "median": 6.983804694889024,
+            "min": 3.0828984343134924,
+            "max": 10.845317182571526,
+            "n": 23
+          },
+          "frontal_boundary_jump_uv": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 23
+          }
+        },
+        "ubm_metrics": {
+          "quiet_vs_raw_bp": {
+            "mean": 0.9490955679006694,
+            "std": 0.019289309953195312,
+            "median": 0.9523757138610508,
+            "min": 0.896730841567171,
+            "max": 0.975748716922758,
+            "n": 24
+          },
+          "session_weighted_ubm_cosine": {
+            "mean": 0.9442450853918375,
+            "std": 0.016793315383772683,
+            "median": 0.9474602023096743,
+            "min": 0.8967474013937587,
+            "max": 0.9661419355969124,
+            "n": 24
+          },
+          "quiet_max_abs_emb_diff_vs_raw": {
+            "mean": 0.8238911003184816,
+            "std": 0.2510298090381835,
+            "median": 0.7775325030088425,
+            "min": 0.542974054813385,
+            "max": 1.5961553454399109,
+            "n": 24
+          },
+          "blink_core_vs_fix_centroid": {
+            "mean": 0.9154245907931196,
+            "std": 0.02081067101396363,
+            "median": 0.9192922604558896,
+            "min": 0.8682232507221729,
+            "max": 0.9450008728962709,
+            "n": 23
+          },
+          "tail_combined_vs_fix_centroid": {
+            "mean": 0.9295004684557088,
+            "std": 0.019111450734188584,
+            "median": 0.930418495824872,
+            "min": 0.8805479121591442,
+            "max": 0.960694834917713,
+            "n": 23
+          },
+          "session_weighted_ubm_cosine_blink_subjs": {
+            "mean": 0.9452875926356307,
+            "std": 0.01635741390048367,
+            "median": 0.9476537034470253,
+            "min": 0.8967474013937587,
+            "max": 0.9661419355969124,
+            "n": 23
+          }
+        }
+      },
+      "online_fastica": {
+        "signal_metrics": {
+          "frontal_quiet_distortion_pct": {
+            "mean": 54.52140957447036,
+            "std": 21.366354360462463,
+            "median": 59.217379765947555,
+            "min": 20.031754778376715,
+            "max": 98.97457718921302,
+            "n": 24
+          },
+          "frontal_quiet_rmse_uv": {
+            "mean": 8.081747253533214,
+            "std": 1.3025541836893055,
+            "median": 7.868290581657853,
+            "min": 5.639531582800742,
+            "max": 10.61475089092749,
+            "n": 24
+          },
+          "all64_quiet_distortion_pct": {
+            "mean": 35.41369329763202,
+            "std": 16.62138369542961,
+            "median": 33.94211942445487,
+            "min": 12.932373349669922,
+            "max": 91.89869239996736,
+            "n": 24
+          },
+          "active_filter_duty_cycle_pct": {
+            "mean": 100.0,
+            "std": 0.0,
+            "median": 100.0,
+            "min": 100.0,
+            "max": 100.0,
+            "n": 24
+          },
+          "frontal_blink_to_fix_rms_ratio": {
+            "mean": 1.2603408807884855,
+            "std": 0.5989289200745992,
+            "median": 1.2129079761395296,
+            "min": 0.48936082878800796,
+            "max": 3.352397728727896,
+            "n": 23
+          },
+          "frontal_tail_to_fix_rms_ratio": {
+            "mean": 1.0221003137597398,
+            "std": 0.3731711175075257,
+            "median": 0.9593000948967718,
+            "min": 0.4354162608514946,
+            "max": 2.395129284042766,
+            "n": 23
+          },
+          "frontal_core_rms_reduction_db": {
+            "mean": 7.270123098806954,
+            "std": 3.2280141609616675,
+            "median": 7.050626426163838,
+            "min": 2.0889311488193973,
+            "max": 15.162491990170173,
+            "n": 23
+          },
+          "frontal_tail_rms_reduction_db": {
+            "mean": 2.5390254108575703,
+            "std": 1.4533422247156453,
+            "median": 2.2004234500246347,
+            "min": 0.6988660297989249,
+            "max": 6.273125125347121,
+            "n": 23
+          },
+          "frontal_boundary_jump_uv": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 23
+          }
+        },
+        "ubm_metrics": {
+          "quiet_vs_raw_bp": {
+            "mean": 0.973888907393893,
+            "std": 0.015221847314985892,
+            "median": 0.9766900000153924,
+            "min": 0.9314161893422606,
+            "max": 0.9910781002199026,
+            "n": 24
+          },
+          "session_weighted_ubm_cosine": {
+            "mean": 0.9669837236399722,
+            "std": 0.013452919864008771,
+            "median": 0.9689217717817431,
+            "min": 0.931784593218978,
+            "max": 0.9865539866127603,
+            "n": 24
+          },
+          "quiet_max_abs_emb_diff_vs_raw": {
+            "mean": 0.6111210662250718,
+            "std": 0.26855368038593924,
+            "median": 0.5555904172360897,
+            "min": 0.3191460222005844,
+            "max": 1.3556687831878662,
+            "n": 24
+          },
+          "blink_core_vs_fix_centroid": {
+            "mean": 0.9285268382291106,
+            "std": 0.029345382152316163,
+            "median": 0.9379046956335463,
+            "min": 0.8484846080897649,
+            "max": 0.9617659732825103,
+            "n": 23
+          },
+          "tail_combined_vs_fix_centroid": {
+            "mean": 0.9367960180348792,
+            "std": 0.020522575715061327,
+            "median": 0.9384662851632679,
+            "min": 0.8919559984828053,
+            "max": 0.9586443900995418,
+            "n": 23
+          },
+          "session_weighted_ubm_cosine_blink_subjs": {
+            "mean": 0.9682355394058808,
+            "std": 0.012242913792829128,
+            "median": 0.9692866090940111,
+            "min": 0.931784593218978,
+            "max": 0.9865539866127603,
+            "n": 23
+          }
+        }
+      },
+      "event_gated_og_rls": {
+        "signal_metrics": {
+          "frontal_quiet_distortion_pct": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 24
+          },
+          "frontal_quiet_rmse_uv": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 24
+          },
+          "all64_quiet_distortion_pct": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 24
+          },
+          "active_filter_duty_cycle_pct": {
+            "mean": 7.013166020837322,
+            "std": 6.540427308898474,
+            "median": 5.772148542110315,
+            "min": 0.4337404405889739,
+            "max": 25.72978094320205,
+            "n": 24
+          },
+          "frontal_blink_to_fix_rms_ratio": {
+            "mean": 1.390551546674637,
+            "std": 0.7030947766670484,
+            "median": 1.2203202383236846,
+            "min": 0.7711078111240235,
+            "max": 4.259501707088864,
+            "n": 23
+          },
+          "frontal_tail_to_fix_rms_ratio": {
+            "mean": 1.1947143260106858,
+            "std": 0.410088504279015,
+            "median": 1.1218371291540752,
+            "min": 0.7797138804611088,
+            "max": 2.9094063871138465,
+            "n": 23
+          },
+          "frontal_core_rms_reduction_db": {
+            "mean": 6.261059483854347,
+            "std": 2.2259154138027077,
+            "median": 6.344930408748146,
+            "min": 0.6394137067945067,
+            "max": 10.010402438987091,
+            "n": 23
+          },
+          "frontal_tail_rms_reduction_db": {
+            "mean": 1.037794577977087,
+            "std": 1.3947595586895285,
+            "median": 0.8017291286840842,
+            "min": -1.1543915552806485,
+            "max": 6.045055496781849,
+            "n": 23
+          },
+          "frontal_boundary_jump_uv": {
+            "mean": 3.3001738558523157,
+            "std": 1.7871770970567145,
+            "median": 2.768963749196724,
+            "min": 1.525635611658904,
+            "max": 8.876636866029603,
+            "n": 23
+          }
+        },
+        "ubm_metrics": {
+          "quiet_vs_raw_bp": {
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 24
+          },
+          "session_weighted_ubm_cosine": {
+            "mean": 0.9893484017466975,
+            "std": 0.0108998105635455,
+            "median": 0.9943095764119897,
+            "min": 0.957500921532942,
+            "max": 1.0,
+            "n": 24
+          },
+          "quiet_max_abs_emb_diff_vs_raw": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 24
+          },
+          "blink_core_vs_fix_centroid": {
+            "mean": 0.9233784424229998,
+            "std": 0.02383848802072863,
+            "median": 0.9274458502346722,
+            "min": 0.8613506537696253,
+            "max": 0.9535969000070855,
+            "n": 23
+          },
+          "tail_combined_vs_fix_centroid": {
+            "mean": 0.9399386886949818,
+            "std": 0.01794121300310169,
+            "median": 0.9456362238293683,
+            "min": 0.9028900185789769,
+            "max": 0.9620402135191488,
+            "n": 23
+          },
+          "session_weighted_ubm_cosine_blink_subjs": {
+            "mean": 0.9888852887791625,
+            "std": 0.010900678833659989,
+            "median": 0.993521788850321,
+            "min": 0.957500921532942,
+            "max": 0.9992799799241956,
+            "n": 23
+          }
+        },
+        "gate_detection_metrics": {
+          "quiet_fp_rate_pct": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 24
+          },
+          "blink_recall": {
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 23
+          },
+          "blink_precision": {
+            "mean": 0.9475296780237209,
+            "std": 0.10795294332051937,
+            "median": 1.0,
+            "min": 0.6,
+            "max": 1.0,
+            "n": 23
+          },
+          "blink_f1": {
+            "mean": 0.9695823710001403,
+            "std": 0.06565850893952628,
+            "median": 1.0,
+            "min": 0.7499999999999999,
+            "max": 1.0,
+            "n": 23
+          }
+        }
+      }
+    }
+  },
+  "pi5_compute_efficiency": {
+    "platform": {
+      "machine": "aarch64",
+      "system": "Linux",
+      "cpu_model": "Raspberry Pi 5 Model B Rev 1.1",
+      "cpu_count_logical": 4,
+      "python_version": "3.11.18",
+      "numpy_version": "2.4.6",
+      "scipy_version": "1.17.1"
+    },
+    "profiler_config": {
+      "n_channels": 64,
+      "fs_eeg_hz": 500.0,
+      "sample_budget_us": 2000.0,
+      "measured_samples": 20000,
+      "warmup_samples": 1000,
+      "process_peak_rss_mb": 1296.48
+    },
+    "pipelines": {
+      "raw_bp": {
+        "latency": {
+          "n_samples": 20000,
+          "mean_us": 0.6583,
+          "median_us": 0.63,
+          "p95_us": 0.814,
+          "p99_us": 0.852,
+          "max_us": 8.352,
+          "sample_budget_us": 2000.0,
+          "headroom_factor_mean": 3038.13,
+          "headroom_factor_p99": 2347.42,
+          "meets_realtime_budget_p99": true
+        },
+        "algorithmic_delay_ms": 0.0,
+        "active_filter_duty_cycle_profile_pct": 0.0,
+        "notes": "Post-BP passthrough (no adaptive/BSS artifact removal stage)."
+      },
+      "always_on_rls": {
+        "latency": {
+          "n_samples": 20000,
+          "mean_us": 44.6585,
+          "median_us": 42.963,
+          "p95_us": 54.3719,
+          "p99_us": 67.019,
+          "max_us": 1638.637,
+          "sample_budget_us": 2000.0,
+          "headroom_factor_mean": 44.78,
+          "headroom_factor_p99": 29.84,
+          "meets_realtime_budget_p99": true
+        },
+        "algorithmic_delay_ms": 0.0,
+        "active_filter_duty_cycle_profile_pct": 100.0,
+        "notes": "Continuous per-sample 7-D optical RLS update + subtraction (100% duty cycle)."
+      },
+      "online_fastica": {
+        "latency": {
+          "n_samples": 20000,
+          "n_windows": 19,
+          "window_sec": 4.0,
+          "step_sec": 2.0,
+          "mean_us": 235.7761,
+          "median_us": 231.1782,
+          "p95_us": 294.8024,
+          "p99_us": 300.4831,
+          "max_us": 301.9033,
+          "mean_window_ms": 235.776,
+          "p99_window_ms": 300.483,
+          "sample_budget_us": 2000.0,
+          "headroom_factor_mean": 8.48,
+          "headroom_factor_p99": 6.66,
+          "meets_realtime_budget_p99": true
+        },
+        "algorithmic_delay_ms": 2000.0,
+        "active_filter_duty_cycle_profile_pct": 100.0,
+        "notes": "Amortized per-sample CPU time across 4 s / 2 s sliding-window FastICA (16 components, 100% continuous BSS)."
+      },
+      "event_gated_og_rls": {
+        "latency": {
+          "n_samples": 20000,
+          "mean_us": 20.829,
+          "median_us": 11.703,
+          "p95_us": 58.574,
+          "p99_us": 73.8524,
+          "max_us": 1649.267,
+          "sample_budget_us": 2000.0,
+          "headroom_factor_mean": 96.02,
+          "headroom_factor_p99": 27.08,
+          "meets_realtime_budget_p99": true
+        },
+        "state_memory_bytes": {
+          "rls_w_bytes": 3584,
+          "rls_p_bytes": 392,
+          "rls_w_and_p_bytes": 3976,
+          "ring_buffer_bytes": 23177,
+          "filter_zi_bytes": 0,
+          "total_state_bytes": 27153
+        },
+        "algorithmic_delay_ms": 80.0,
+        "active_filter_duty_cycle_profile_pct": 34.86,
+        "notes": "Proposed OGRLSTail (80 ms causal FIFO + decoupled dual-switch + 25 ms cosine taper)."
+      }
+    }
+  }
+}

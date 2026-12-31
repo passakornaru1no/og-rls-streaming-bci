@@ -1,0 +1,1393 @@
+{
+  "experiment": "exp3_ubm_latent_fidelity",
+  "timestamp_utc": "2026-12-18T22:13:05.374969+00:00",
+  "quick_mode": false,
+  "zero_nan_verified": true,
+  "encoder_provenance": {
+    "encoder_backend": "facebook/universal-brain-base",
+    "is_real_ubm": true,
+    "ubm_attempt_error": null,
+    "hf_repo_id": "facebook/universal-brain-base",
+    "hf_revision": "821039809dcd3560e2524cf76dc14017cc3c4e32",
+    "safetensors_sha256": "43ff00ec3aa96ea2756def8be94512de01d24df99c53ed02903253e7ef3aad83",
+    "safetensors_size_bytes": 521567528,
+    "config_present": true,
+    "architecture": "ConvStackPatchCnn (4x Conv1d+GroupNorm+GELU -> Linear 256->768) + 3D MNI305 Fourier ChannelPositionEmbeddings + TimeInSeconds (center=0.25s) + EEG modality embedding + 4 register tokens + 12-layer TitanTransformer (d=768, h=12, SwiGLU=2048, RMSNorm, non-causal SDPA)",
+    "embedding_dim": 768,
+    "pooling": "mean over 64 spatial channel tokens per 0.5 s patch",
+    "input_formatting": {
+      "target_fs_hz": 200.0,
+      "patch_duration_sec": 0.5,
+      "samples_per_patch_500hz": 250,
+      "samples_per_patch_200hz": 100,
+      "resampling": "per-patch polyphase resample_poly(up=2, down=5) from 500 Hz to 200 Hz",
+      "scaling": "per-channel RobustScaler (median/IQR) calibrated on clean/fixation reference, clipped to [-20, +20]",
+      "channel_coordinates": "64-ch standard 10-10 MNI305 RAS coordinates in metres (R=0.085 m)"
+    },
+    "torch_version": "2.16.0+cpu",
+    "torch_num_threads": 2,
+    "load_time_sec": 1.6251241459976882,
+    "loaded_eeg_tensors": 132,
+    "total_checkpoint_tensors": 194,
+    "active_eeg_encoder_params": 85371520,
+    "total_multimodal_checkpoint_params": 130386368
+  },
+  "platform": {
+    "machine": "aarch64",
+    "system": "Linux",
+    "python": "3.11.18",
+    "cpu_count": 4,
+    "wall_clock_sec": 1330.202021046076,
+    "semi_synthetic_and_bands_sec": 728.1192018709844,
+    "real_eegeyenet_sec": 602.0828191750916,
+    "peak_rss_mb": 1098.625
+  },
+  "formulas": {
+    "patch_cosine_similarity": "cos(e_method, e_ref) = <e_method, e_ref> / (||e_method||_2 ||e_ref||_2) on 0.5 s pooled 768-dim UBM patch embeddings",
+    "latent_cosine_drift": "drift = 1 - cos(e_method, e_ref)",
+    "band_resolved_latent_drift": "drift(m, b) = 1 - cos(UBM(ref + rFFT_band_b(cleaned_m - ref)), UBM(ref)) for b in {delta, theta, alpha, beta, gamma}",
+    "linear_probe_prob_l1_drift": "mean(|P(y=1 | e_method) - P(y=1 | e_ref)|) on strictly held-out trials/subjects"
+  },
+  "semi_synthetic": {
+    "n_trials": 20,
+    "seeds": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119
+    ],
+    "n_fixation_patches": 80,
+    "n_blink_patches": 80,
+    "methods": {
+      "raw_control": {
+        "fixation_cos_sim_vs_raw_cond": {
+          "mean": 1.0,
+          "std": 0.0,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 20
+        },
+        "fixation_drift_vs_raw_cond": {
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 20
+        },
+        "fixation_max_abs_emb_diff_vs_raw_cond": 0.0,
+        "fixation_cos_sim_vs_clean_gt": {
+          "mean": 0.9998482788260767,
+          "std": 8.985526783900424e-05,
+          "median": 0.999869991164583,
+          "min": 0.9995888683649419,
+          "max": 0.9999361891865421,
+          "n": 20
+        },
+        "fixation_drift_vs_clean_gt": {
+          "mean": 0.0001517211739232416,
+          "std": 8.985526783900424e-05,
+          "median": 0.00013000883541702812,
+          "min": 6.381081345785411e-05,
+          "max": 0.0004111316350581262,
+          "n": 20
+        },
+        "blink_cos_sim_vs_clean_gt": {
+          "mean": 0.9315552816360425,
+          "std": 0.009616007160294192,
+          "median": 0.9305193278064352,
+          "min": 0.91501136781439,
+          "max": 0.9567480453208319,
+          "n": 20
+        },
+        "blink_drift_vs_clean_gt": {
+          "mean": 0.06844471836395741,
+          "std": 0.009616007160294192,
+          "median": 0.0694806721935648,
+          "min": 0.04325195467916809,
+          "max": 0.08498863218561004,
+          "n": 20
+        }
+      },
+      "always_on_rls": {
+        "fixation_cos_sim_vs_raw_cond": {
+          "mean": 0.986260600856057,
+          "std": 0.008193597512814862,
+          "median": 0.9887301475860171,
+          "min": 0.9647195760450288,
+          "max": 0.9976646817781369,
+          "n": 20
+        },
+        "fixation_drift_vs_raw_cond": {
+          "mean": 0.013739399143942909,
+          "std": 0.008193597512814862,
+          "median": 0.011269852413982873,
+          "min": 0.0023353182218630586,
+          "max": 0.03528042395497122,
+          "n": 20
+        },
+        "fixation_max_abs_emb_diff_vs_raw_cond": 1.3405041694641113,
+        "fixation_cos_sim_vs_clean_gt": {
+          "mean": 0.9865704112084321,
+          "std": 0.008118479623170624,
+          "median": 0.9889679839890508,
+          "min": 0.964920252460444,
+          "max": 0.9976918190561903,
+          "n": 20
+        },
+        "fixation_drift_vs_clean_gt": {
+          "mean": 0.013429588791567876,
+          "std": 0.008118479623170624,
+          "median": 0.011032016010949108,
+          "min": 0.00230818094380969,
+          "max": 0.035079747539556005,
+          "n": 20
+        },
+        "blink_cos_sim_vs_clean_gt": {
+          "mean": 0.9404167944936273,
+          "std": 0.013962685120795288,
+          "median": 0.9437942876214066,
+          "min": 0.9156838770247104,
+          "max": 0.9673925321959647,
+          "n": 20
+        },
+        "blink_drift_vs_clean_gt": {
+          "mean": 0.05958320550637284,
+          "std": 0.013962685120795288,
+          "median": 0.0562057123785934,
+          "min": 0.03260746780403534,
+          "max": 0.08431612297528956,
+          "n": 20
+        }
+      },
+      "veog_regression": {
+        "fixation_cos_sim_vs_raw_cond": {
+          "mean": 0.967230654928018,
+          "std": 0.005816750619497067,
+          "median": 0.9691559233981997,
+          "min": 0.956554236357465,
+          "max": 0.9759967169036405,
+          "n": 20
+        },
+        "fixation_drift_vs_raw_cond": {
+          "mean": 0.032769345071982224,
+          "std": 0.005816750619497067,
+          "median": 0.03084407660180033,
+          "min": 0.024003283096359462,
+          "max": 0.04344576364253505,
+          "n": 20
+        },
+        "fixation_max_abs_emb_diff_vs_raw_cond": 1.118398904800415,
+        "fixation_cos_sim_vs_clean_gt": {
+          "mean": 0.9672259220221348,
+          "std": 0.005842525692874857,
+          "median": 0.9691614716839765,
+          "min": 0.9564721564036888,
+          "max": 0.9763210742596493,
+          "n": 20
+        },
+        "fixation_drift_vs_clean_gt": {
+          "mean": 0.032774077977865225,
+          "std": 0.005842525692874858,
+          "median": 0.030838528316023572,
+          "min": 0.023678925740350687,
+          "max": 0.04352784359631123,
+          "n": 20
+        },
+        "blink_cos_sim_vs_clean_gt": {
+          "mean": 0.9582284863068466,
+          "std": 0.007107974824057369,
+          "median": 0.9571805632200254,
+          "min": 0.9439856281588659,
+          "max": 0.9720349048930097,
+          "n": 20
+        },
+        "blink_drift_vs_clean_gt": {
+          "mean": 0.0417715136931534,
+          "std": 0.007107974824057369,
+          "median": 0.04281943677997457,
+          "min": 0.0279650951069903,
+          "max": 0.056014371841134114,
+          "n": 20
+        }
+      },
+      "online_fastica": {
+        "fixation_cos_sim_vs_raw_cond": {
+          "mean": 0.9887410868331206,
+          "std": 0.005732020058141988,
+          "median": 0.9892432900047543,
+          "min": 0.9775619397402462,
+          "max": 0.9964551693019954,
+          "n": 20
+        },
+        "fixation_drift_vs_raw_cond": {
+          "mean": 0.011258913166879292,
+          "std": 0.005732020058141988,
+          "median": 0.01075670999524575,
+          "min": 0.0035448306980045974,
+          "max": 0.02243806025975381,
+          "n": 20
+        },
+        "fixation_max_abs_emb_diff_vs_raw_cond": 0.9680064916610718,
+        "fixation_cos_sim_vs_clean_gt": {
+          "mean": 0.9888039291251023,
+          "std": 0.005758450794890155,
+          "median": 0.9892773319561676,
+          "min": 0.9776372052271247,
+          "max": 0.9962580560523986,
+          "n": 20
+        },
+        "fixation_drift_vs_clean_gt": {
+          "mean": 0.011196070874897785,
+          "std": 0.005758450794890155,
+          "median": 0.010722668043832317,
+          "min": 0.0037419439476014116,
+          "max": 0.022362794772875283,
+          "n": 20
+        },
+        "blink_cos_sim_vs_clean_gt": {
+          "mean": 0.9706498959191906,
+          "std": 0.011212592261641145,
+          "median": 0.9716188094865175,
+          "min": 0.9420700708003615,
+          "max": 0.9883688132085444,
+          "n": 20
+        },
+        "blink_drift_vs_clean_gt": {
+          "mean": 0.029350104080809236,
+          "std": 0.011212592261641145,
+          "median": 0.028381190513482535,
+          "min": 0.011631186791455583,
+          "max": 0.057929929199638464,
+          "n": 20
+        }
+      },
+      "optical_gated_rls": {
+        "fixation_cos_sim_vs_raw_cond": {
+          "mean": 1.0,
+          "std": 0.0,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 20
+        },
+        "fixation_drift_vs_raw_cond": {
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 20
+        },
+        "fixation_max_abs_emb_diff_vs_raw_cond": 0.0,
+        "fixation_cos_sim_vs_clean_gt": {
+          "mean": 0.9998482788260767,
+          "std": 8.985526783900424e-05,
+          "median": 0.999869991164583,
+          "min": 0.9995888683649419,
+          "max": 0.9999361891865421,
+          "n": 20
+        },
+        "fixation_drift_vs_clean_gt": {
+          "mean": 0.0001517211739232416,
+          "std": 8.985526783900424e-05,
+          "median": 0.00013000883541702812,
+          "min": 6.381081345785411e-05,
+          "max": 0.0004111316350581262,
+          "n": 20
+        },
+        "blink_cos_sim_vs_clean_gt": {
+          "mean": 0.9585157919175981,
+          "std": 0.011318780667026141,
+          "median": 0.9601502285628876,
+          "min": 0.9427044433669434,
+          "max": 0.9777429198207628,
+          "n": 20
+        },
+        "blink_drift_vs_clean_gt": {
+          "mean": 0.041484208082402,
+          "std": 0.011318780667026141,
+          "median": 0.039849771437112436,
+          "min": 0.02225708017923722,
+          "max": 0.05729555663305663,
+          "n": 20
+        }
+      }
+    },
+    "linear_probe": {
+      "task": "Binary cortical state classification (Occipital Alpha Rest vs. Frontal-Central Beta Active)",
+      "split_protocol": "Strictly trial-disjoint (12 train trials / 8 held-out test trials, zero leakage)",
+      "classifier": "StandardScaler + LogisticRegression(C=1.0, max_iter=1000, random_state=42) trained strictly on clean_gt UBM embeddings",
+      "n_train_patches": 96,
+      "n_test_fixation_patches": 32,
+      "n_test_blink_patches": 32,
+      "methods": {
+        "clean_gt": {
+          "fixation": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "prob_l1_drift_vs_clean_gt": 0.0,
+            "prob_l1_drift_vs_raw_cond": 0.00011843347226813712
+          },
+          "blink": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "prob_l1_drift_vs_clean_gt": 0.0
+          }
+        },
+        "raw_control": {
+          "fixation": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "prob_l1_drift_vs_clean_gt": 0.00011843347226813712,
+            "prob_l1_drift_vs_raw_cond": 0.0
+          },
+          "blink": {
+            "accuracy": 0.90625,
+            "macro_f1": 0.9054187192118226,
+            "prob_l1_drift_vs_clean_gt": 0.10096566067936491
+          }
+        },
+        "always_on_rls": {
+          "fixation": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "prob_l1_drift_vs_clean_gt": 0.0029251485227747027,
+            "prob_l1_drift_vs_raw_cond": 0.00299230888612318
+          },
+          "blink": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "prob_l1_drift_vs_clean_gt": 0.009712024617977771
+          }
+        },
+        "veog_regression": {
+          "fixation": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "prob_l1_drift_vs_clean_gt": 0.025058264641813766,
+            "prob_l1_drift_vs_raw_cond": 0.025005813662084528
+          },
+          "blink": {
+            "accuracy": 0.9375,
+            "macro_f1": 0.9372549019607843,
+            "prob_l1_drift_vs_clean_gt": 0.05891272078499501
+          }
+        },
+        "online_fastica": {
+          "fixation": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "prob_l1_drift_vs_clean_gt": 0.03291587943511339,
+            "prob_l1_drift_vs_raw_cond": 0.032859729240971046
+          },
+          "blink": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "prob_l1_drift_vs_clean_gt": 0.015500942889458668
+          }
+        },
+        "optical_gated_rls": {
+          "fixation": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "prob_l1_drift_vs_clean_gt": 0.00011843347226813712,
+            "prob_l1_drift_vs_raw_cond": 0.0
+          },
+          "blink": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "prob_l1_drift_vs_clean_gt": 0.018547747381818296
+          }
+        }
+      }
+    }
+  },
+  "real_eegeyenet": {
+    "cohort_provenance": {
+      "total_downloaded_files": 25,
+      "excluded_duplicate_subject_ids": [
+        "AH1"
+      ],
+      "n_unique_subjects_fixation": 24,
+      "included_fixation_subject_ids": [
+        "AA7",
+        "AB7",
+        "AB8",
+        "AB9",
+        "AC0",
+        "AC1",
+        "AC4",
+        "AC7",
+        "AC8",
+        "AD0",
+        "AD1",
+        "AD3",
+        "AD5",
+        "AD6",
+        "AD7",
+        "AD8",
+        "AE1",
+        "AE6",
+        "AE8",
+        "AF1",
+        "AF3",
+        "AG1",
+        "AG8",
+        "AH8"
+      ],
+      "zero_blink_subject_ids": [
+        "AE8"
+      ],
+      "n_blink_bearing_subjects": 23,
+      "included_blink_subject_ids": [
+        "AA7",
+        "AB7",
+        "AB8",
+        "AB9",
+        "AC0",
+        "AC1",
+        "AC4",
+        "AC7",
+        "AC8",
+        "AD0",
+        "AD1",
+        "AD3",
+        "AD5",
+        "AD6",
+        "AD7",
+        "AD8",
+        "AE1",
+        "AE6",
+        "AF1",
+        "AF3",
+        "AG1",
+        "AG8",
+        "AH8"
+      ]
+    },
+    "n_fixation_patches": 72,
+    "n_blink_patches": 57,
+    "methods": {
+      "raw_control": {
+        "fixation_cos_sim_vs_raw_cond": {
+          "mean": 1.0,
+          "std": 0.0,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 24
+        },
+        "fixation_drift_vs_raw_cond": {
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 24
+        },
+        "fixation_max_abs_emb_diff_vs_raw_cond": 0.0,
+        "blink_to_fix_centroid_cos_sim": {
+          "mean": 0.876330735494416,
+          "std": 0.03639370056176967,
+          "median": 0.8743428902329194,
+          "min": 0.814976297708723,
+          "max": 0.934171816496686,
+          "n": 23
+        },
+        "blink_to_fix_centroid_gain_vs_raw": {
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 23
+        }
+      },
+      "always_on_rls": {
+        "fixation_cos_sim_vs_raw_cond": {
+          "mean": 0.9480900662611179,
+          "std": 0.020627568185310745,
+          "median": 0.9437495256726,
+          "min": 0.9073343835430997,
+          "max": 0.9839871433457236,
+          "n": 24
+        },
+        "fixation_drift_vs_raw_cond": {
+          "mean": 0.05190993373888211,
+          "std": 0.020627568185310745,
+          "median": 0.056250474327400046,
+          "min": 0.01601285665427643,
+          "max": 0.0926656164569003,
+          "n": 24
+        },
+        "fixation_max_abs_emb_diff_vs_raw_cond": 1.2782459259033203,
+        "blink_to_fix_centroid_cos_sim": {
+          "mean": 0.9197505260139873,
+          "std": 0.027344995768911376,
+          "median": 0.9259152161951788,
+          "min": 0.8472027588102894,
+          "max": 0.9516631743692742,
+          "n": 23
+        },
+        "blink_to_fix_centroid_gain_vs_raw": {
+          "mean": 0.043419790519570955,
+          "std": 0.03598271106538136,
+          "median": 0.045237517128970395,
+          "min": -0.01714802705292595,
+          "max": 0.09627386562824913,
+          "n": 23
+        }
+      },
+      "veog_regression": {
+        "fixation_cos_sim_vs_raw_cond": {
+          "mean": 0.9009621692230144,
+          "std": 0.03962600353087123,
+          "median": 0.9099466314711298,
+          "min": 0.8051901028233082,
+          "max": 0.9588464875238137,
+          "n": 24
+        },
+        "fixation_drift_vs_raw_cond": {
+          "mean": 0.09903783077698569,
+          "std": 0.03962600353087123,
+          "median": 0.09005336852887019,
+          "min": 0.04115351247618626,
+          "max": 0.19480989717669184,
+          "n": 24
+        },
+        "fixation_max_abs_emb_diff_vs_raw_cond": 2.6023683547973633,
+        "blink_to_fix_centroid_cos_sim": {
+          "mean": 0.9077876236285484,
+          "std": 0.03264811096294654,
+          "median": 0.9180295954687812,
+          "min": 0.8388084286977142,
+          "max": 0.9488728921687016,
+          "n": 23
+        },
+        "blink_to_fix_centroid_gain_vs_raw": {
+          "mean": 0.031456888134132145,
+          "std": 0.04688558290951309,
+          "median": 0.024840682609287845,
+          "min": -0.0741254168348977,
+          "max": 0.09994608101543956,
+          "n": 23
+        }
+      },
+      "online_fastica": {
+        "fixation_cos_sim_vs_raw_cond": {
+          "mean": 0.9720585882802352,
+          "std": 0.01514311800315894,
+          "median": 0.9776272666549846,
+          "min": 0.9416322030022037,
+          "max": 0.9921405696810665,
+          "n": 24
+        },
+        "fixation_drift_vs_raw_cond": {
+          "mean": 0.027941411719764844,
+          "std": 0.015143118003158942,
+          "median": 0.022372733345015383,
+          "min": 0.007859430318933547,
+          "max": 0.05836779699779626,
+          "n": 24
+        },
+        "fixation_max_abs_emb_diff_vs_raw_cond": 1.2740609645843506,
+        "blink_to_fix_centroid_cos_sim": {
+          "mean": 0.9314269755197829,
+          "std": 0.025025702947181486,
+          "median": 0.9333127507307833,
+          "min": 0.861130925328672,
+          "max": 0.9664851098474178,
+          "n": 23
+        },
+        "blink_to_fix_centroid_gain_vs_raw": {
+          "mean": 0.05509624002536662,
+          "std": 0.03186202121113994,
+          "median": 0.05483115127925964,
+          "min": -0.0027668220301144686,
+          "max": 0.10345435507047085,
+          "n": 23
+        }
+      },
+      "optical_gated_rls": {
+        "fixation_cos_sim_vs_raw_cond": {
+          "mean": 1.0,
+          "std": 0.0,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 24
+        },
+        "fixation_drift_vs_raw_cond": {
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 24
+        },
+        "fixation_max_abs_emb_diff_vs_raw_cond": 0.0,
+        "blink_to_fix_centroid_cos_sim": {
+          "mean": 0.9207809978729502,
+          "std": 0.02487158131510999,
+          "median": 0.9232708968375186,
+          "min": 0.8626060635457987,
+          "max": 0.9558487558854062,
+          "n": 23
+        },
+        "blink_to_fix_centroid_gain_vs_raw": {
+          "mean": 0.04445026237853406,
+          "std": 0.028626268257603206,
+          "median": 0.051710600004727714,
+          "min": -0.00702127766957461,
+          "max": 0.0907949066632261,
+          "n": 23
+        }
+      }
+    },
+    "linear_probe": {
+      "task": "Subject-disjoint posterior Alpha/(Theta+Beta) cortical-state classification on real human EEGEyeNet fixation patches",
+      "n_train_subjects": 16,
+      "n_test_subjects": 8,
+      "methods": {
+        "raw_control": {
+          "fixation_accuracy": 0.7916666666666666,
+          "fixation_macro_f1": 0.7362637362637363,
+          "fixation_prob_l1_drift_vs_raw_cond": 0.0
+        },
+        "always_on_rls": {
+          "fixation_accuracy": 0.75,
+          "fixation_macro_f1": 0.6666666666666667,
+          "fixation_prob_l1_drift_vs_raw_cond": 0.17157164390985571
+        },
+        "veog_regression": {
+          "fixation_accuracy": 0.625,
+          "fixation_macro_f1": 0.6190476190476191,
+          "fixation_prob_l1_drift_vs_raw_cond": 0.2805986469802449
+        },
+        "online_fastica": {
+          "fixation_accuracy": 0.8333333333333334,
+          "fixation_macro_f1": 0.7983193277310925,
+          "fixation_prob_l1_drift_vs_raw_cond": 0.1253054777257632
+        },
+        "optical_gated_rls": {
+          "fixation_accuracy": 0.7916666666666666,
+          "fixation_macro_f1": 0.7362637362637363,
+          "fixation_prob_l1_drift_vs_raw_cond": 0.0
+        }
+      }
+    }
+  },
+  "mechanistic_band_perturbation": {
+    "n_fixation_patches": 20,
+    "n_blink_patches": 20,
+    "n_ablation_clean_patches": 20,
+    "canonical_bands_hz": {
+      "delta": [
+        0.5,
+        4.0
+      ],
+      "theta": [
+        4.0,
+        8.0
+      ],
+      "alpha": [
+        8.0,
+        13.0
+      ],
+      "beta": [
+        13.0,
+        30.0
+      ],
+      "gamma": [
+        30.0,
+        45.0
+      ]
+    },
+    "drift_definition": "Band-resolved UBM latent cosine drift = 1 - cos_sim(UBM(ref + band_b(cleaned - ref)), UBM(ref))",
+    "methods": {
+      "raw_control": {
+        "fixation_vs_raw_cond": {
+          "delta": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 20
+          },
+          "theta": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 20
+          },
+          "alpha": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 20
+          },
+          "beta": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 20
+          },
+          "gamma": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 20
+          }
+        },
+        "fixation_vs_raw_cond_x1e3": {
+          "delta": 0.0,
+          "theta": 0.0,
+          "alpha": 0.0,
+          "beta": 0.0,
+          "gamma": 0.0
+        },
+        "blink_vs_clean_gt": {
+          "delta": {
+            "mean": 0.04072134125607855,
+            "std": 0.012751412364221114,
+            "median": 0.0414255851248006,
+            "min": 0.017009598955305627,
+            "max": 0.07264167422280154,
+            "n": 20
+          },
+          "theta": {
+            "mean": 0.044287766160309085,
+            "std": 0.013949732652747007,
+            "median": 0.04434198686929047,
+            "min": 0.009068165601915368,
+            "max": 0.07034164938061205,
+            "n": 20
+          },
+          "alpha": {
+            "mean": 0.015260656713659993,
+            "std": 0.004833442497275653,
+            "median": 0.01593534356780707,
+            "min": 0.006823476339045564,
+            "max": 0.02602204963552157,
+            "n": 20
+          },
+          "beta": {
+            "mean": 0.007067117080837304,
+            "std": 0.003758903811329318,
+            "median": 0.006367738581403437,
+            "min": 0.0014997436406315456,
+            "max": 0.016985870866196406,
+            "n": 20
+          },
+          "gamma": {
+            "mean": 0.001818460293773977,
+            "std": 0.0017039961358798754,
+            "median": 0.001523088870245437,
+            "min": 2.52519655892236e-05,
+            "max": 0.007204324012815899,
+            "n": 20
+          }
+        },
+        "blink_vs_clean_gt_x1e3": {
+          "delta": 40.721341256078546,
+          "theta": 44.28776616030908,
+          "alpha": 15.260656713659992,
+          "beta": 7.0671170808373045,
+          "gamma": 1.8184602937739769
+        },
+        "combined_x1e3": {
+          "delta": 20.360670628039273,
+          "theta": 22.14388308015454,
+          "alpha": 7.630328356829996,
+          "beta": 3.5335585404186522,
+          "gamma": 0.9092301468869884
+        }
+      },
+      "always_on_rls": {
+        "fixation_vs_raw_cond": {
+          "delta": {
+            "mean": 0.006739122236977585,
+            "std": 0.005701208199100863,
+            "median": 0.0046458244852525254,
+            "min": 0.0006751003055258664,
+            "max": 0.01906585857794374,
+            "n": 20
+          },
+          "theta": {
+            "mean": 0.0028909211334084027,
+            "std": 0.0026276993671405604,
+            "median": 0.0021007060955050005,
+            "min": 0.00034828709659695534,
+            "max": 0.00921756358711312,
+            "n": 20
+          },
+          "alpha": {
+            "mean": 0.002069092131347616,
+            "std": 0.0021936905394545005,
+            "median": 0.0010715036042980852,
+            "min": 0.00019393042089299595,
+            "max": 0.007732047355878069,
+            "n": 20
+          },
+          "beta": {
+            "mean": 0.001519778231077601,
+            "std": 0.001462651498998804,
+            "median": 0.0008103368178460912,
+            "min": 0.00021235511999995182,
+            "max": 0.00442812894150435,
+            "n": 20
+          },
+          "gamma": {
+            "mean": 0.00030799841592953905,
+            "std": 0.00030749079276165103,
+            "median": 0.0002451543949812951,
+            "min": 1.9845325291645288e-05,
+            "max": 0.0013104392161075173,
+            "n": 20
+          }
+        },
+        "fixation_vs_raw_cond_x1e3": {
+          "delta": 6.739122236977585,
+          "theta": 2.8909211334084026,
+          "alpha": 2.0690921313476163,
+          "beta": 1.519778231077601,
+          "gamma": 0.307998415929539
+        },
+        "blink_vs_clean_gt": {
+          "delta": {
+            "mean": 0.021407131969537828,
+            "std": 0.01358656122023619,
+            "median": 0.017083486035633255,
+            "min": 0.007263481089228252,
+            "max": 0.057225524093145186,
+            "n": 20
+          },
+          "theta": {
+            "mean": 0.009518640009226836,
+            "std": 0.0038172887279715128,
+            "median": 0.00894033532070132,
+            "min": 0.0034534728832082973,
+            "max": 0.017939777528129697,
+            "n": 20
+          },
+          "alpha": {
+            "mean": 0.01298884605235508,
+            "std": 0.007985181468309998,
+            "median": 0.011943994586853912,
+            "min": 0.004040910557433386,
+            "max": 0.03760907751628206,
+            "n": 20
+          },
+          "beta": {
+            "mean": 0.008227196633294437,
+            "std": 0.003962352110246941,
+            "median": 0.007858883482671997,
+            "min": 0.002238039837167527,
+            "max": 0.01945641913792906,
+            "n": 20
+          },
+          "gamma": {
+            "mean": 0.0008242334917765604,
+            "std": 0.0010703188607811018,
+            "median": 0.0004498298180376503,
+            "min": 0.00013620807143621683,
+            "max": 0.004577994897211779,
+            "n": 20
+          }
+        },
+        "blink_vs_clean_gt_x1e3": {
+          "delta": 21.40713196953783,
+          "theta": 9.518640009226836,
+          "alpha": 12.98884605235508,
+          "beta": 8.227196633294437,
+          "gamma": 0.8242334917765604
+        },
+        "combined_x1e3": {
+          "delta": 14.073127103257706,
+          "theta": 6.20478057131762,
+          "alpha": 7.528969091851349,
+          "beta": 4.873487432186019,
+          "gamma": 0.5661159538530498
+        }
+      },
+      "veog_regression": {
+        "fixation_vs_raw_cond": {
+          "delta": {
+            "mean": 0.006645653067478769,
+            "std": 0.005883519420617161,
+            "median": 0.00468465149066416,
+            "min": 0.0003645235555138626,
+            "max": 0.02089535891971428,
+            "n": 20
+          },
+          "theta": {
+            "mean": 0.005271713489795693,
+            "std": 0.0036245217052644396,
+            "median": 0.0041910071114986125,
+            "min": 0.0016637191151933628,
+            "max": 0.016247381410233963,
+            "n": 20
+          },
+          "alpha": {
+            "mean": 0.013885107101284211,
+            "std": 0.008364947694104289,
+            "median": 0.011271427384102362,
+            "min": 0.003026610165047794,
+            "max": 0.03357396529467893,
+            "n": 20
+          },
+          "beta": {
+            "mean": 0.001308024743793601,
+            "std": 0.0005016451851082139,
+            "median": 0.0012505940942644234,
+            "min": 0.0007090306254244894,
+            "max": 0.0026851243660116486,
+            "n": 20
+          },
+          "gamma": {
+            "mean": 0.0016644867526680984,
+            "std": 0.001128824970809098,
+            "median": 0.0011749370551022986,
+            "min": 0.000651401652761896,
+            "max": 0.0048888819558134955,
+            "n": 20
+          }
+        },
+        "fixation_vs_raw_cond_x1e3": {
+          "delta": 6.645653067478769,
+          "theta": 5.271713489795693,
+          "alpha": 13.88510710128421,
+          "beta": 1.308024743793601,
+          "gamma": 1.6644867526680984
+        },
+        "blink_vs_clean_gt": {
+          "delta": {
+            "mean": 0.011945030161879578,
+            "std": 0.006757350031037008,
+            "median": 0.013038383954479149,
+            "min": 0.0030601469215283394,
+            "max": 0.02529338795742475,
+            "n": 20
+          },
+          "theta": {
+            "mean": 0.010882306931564218,
+            "std": 0.004724369210420992,
+            "median": 0.011006054806513788,
+            "min": 0.00405875508789566,
+            "max": 0.0238772314599488,
+            "n": 20
+          },
+          "alpha": {
+            "mean": 0.015077702202909127,
+            "std": 0.005289286455249567,
+            "median": 0.015253150678598226,
+            "min": 0.004162273127798266,
+            "max": 0.02796003979357975,
+            "n": 20
+          },
+          "beta": {
+            "mean": 0.0026669779703331563,
+            "std": 0.0013121310648378233,
+            "median": 0.0023196907632344055,
+            "min": 0.0008597160205113807,
+            "max": 0.004783282870121197,
+            "n": 20
+          },
+          "gamma": {
+            "mean": 0.002238897113332872,
+            "std": 0.0014097535967818003,
+            "median": 0.0020831124097214215,
+            "min": 0.0007348149366338541,
+            "max": 0.00709288286113785,
+            "n": 20
+          }
+        },
+        "blink_vs_clean_gt_x1e3": {
+          "delta": 11.945030161879577,
+          "theta": 10.882306931564218,
+          "alpha": 15.077702202909126,
+          "beta": 2.666977970333156,
+          "gamma": 2.2388971133328717
+        },
+        "combined_x1e3": {
+          "delta": 9.295341614679174,
+          "theta": 8.077010210679955,
+          "alpha": 14.481404652096668,
+          "beta": 1.9875013570633788,
+          "gamma": 1.9516919330004852
+        }
+      },
+      "online_fastica": {
+        "fixation_vs_raw_cond": {
+          "delta": {
+            "mean": 0.0007432068226598087,
+            "std": 0.0006812691808178579,
+            "median": 0.0005631773575670573,
+            "min": 2.155413803583972e-05,
+            "max": 0.0026375487852313695,
+            "n": 20
+          },
+          "theta": {
+            "mean": 0.0014799363634113605,
+            "std": 0.0016527454140196855,
+            "median": 0.0008216661033311201,
+            "min": 9.656984146066971e-05,
+            "max": 0.006645352659578774,
+            "n": 20
+          },
+          "alpha": {
+            "mean": 0.0026302127965475595,
+            "std": 0.005538421583033287,
+            "median": 0.0010842451347605198,
+            "min": 0.000304985394414814,
+            "max": 0.025429235505546433,
+            "n": 20
+          },
+          "beta": {
+            "mean": 0.0018283060194978218,
+            "std": 0.0017804439395385546,
+            "median": 0.0012665753379278999,
+            "min": 0.0001698912209304737,
+            "max": 0.007131565505012372,
+            "n": 20
+          },
+          "gamma": {
+            "mean": 0.000746630473062887,
+            "std": 0.0005314533330149845,
+            "median": 0.0005304435313758238,
+            "min": 8.554730532350785e-05,
+            "max": 0.0016261496997244107,
+            "n": 20
+          }
+        },
+        "fixation_vs_raw_cond_x1e3": {
+          "delta": 0.7432068226598088,
+          "theta": 1.4799363634113605,
+          "alpha": 2.6302127965475597,
+          "beta": 1.8283060194978218,
+          "gamma": 0.746630473062887
+        },
+        "blink_vs_clean_gt": {
+          "delta": {
+            "mean": 0.008863543446069478,
+            "std": 0.008813607614598101,
+            "median": 0.00605469257804403,
+            "min": 0.0005572638065021174,
+            "max": 0.03228870936816519,
+            "n": 20
+          },
+          "theta": {
+            "mean": 0.006328077196860388,
+            "std": 0.004235355465188426,
+            "median": 0.00502971586668477,
+            "min": 0.0019079183919362697,
+            "max": 0.01665019055873429,
+            "n": 20
+          },
+          "alpha": {
+            "mean": 0.00806497387691867,
+            "std": 0.00724744049709353,
+            "median": 0.005156448084016996,
+            "min": 0.0008487918352828583,
+            "max": 0.027540646787461598,
+            "n": 20
+          },
+          "beta": {
+            "mean": 0.003497961179880477,
+            "std": 0.0025814711555484523,
+            "median": 0.0028440935170492287,
+            "min": 0.0005409402490187398,
+            "max": 0.009520426710190821,
+            "n": 20
+          },
+          "gamma": {
+            "mean": 0.0033495501605702747,
+            "std": 0.004193957266285,
+            "median": 0.001593244611749478,
+            "min": 0.00011047476043990478,
+            "max": 0.012579843332468643,
+            "n": 20
+          }
+        },
+        "blink_vs_clean_gt_x1e3": {
+          "delta": 8.863543446069478,
+          "theta": 6.328077196860388,
+          "alpha": 8.06497387691867,
+          "beta": 3.497961179880477,
+          "gamma": 3.3495501605702747
+        },
+        "combined_x1e3": {
+          "delta": 4.803375134364643,
+          "theta": 3.904006780135874,
+          "alpha": 5.347593336733115,
+          "beta": 2.663133599689149,
+          "gamma": 2.048090316816581
+        }
+      },
+      "optical_gated_rls": {
+        "fixation_vs_raw_cond": {
+          "delta": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 20
+          },
+          "theta": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 20
+          },
+          "alpha": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 20
+          },
+          "beta": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 20
+          },
+          "gamma": {
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 20
+          }
+        },
+        "fixation_vs_raw_cond_x1e3": {
+          "delta": 0.0,
+          "theta": 0.0,
+          "alpha": 0.0,
+          "beta": 0.0,
+          "gamma": 0.0
+        },
+        "blink_vs_clean_gt": {
+          "delta": {
+            "mean": 0.018200890221188544,
+            "std": 0.009019017622483815,
+            "median": 0.021240519589645734,
+            "min": 0.005152391481301977,
+            "max": 0.033942025414765764,
+            "n": 20
+          },
+          "theta": {
+            "mean": 0.011735779388749173,
+            "std": 0.0059886131048767595,
+            "median": 0.010768563960972588,
+            "min": 0.004348783656162758,
+            "max": 0.023970917862887964,
+            "n": 20
+          },
+          "alpha": {
+            "mean": 0.011636606506110248,
+            "std": 0.006791608419837,
+            "median": 0.010922629817940843,
+            "min": 0.003542549561867947,
+            "max": 0.030536870532662408,
+            "n": 20
+          },
+          "beta": {
+            "mean": 0.01044965901860076,
+            "std": 0.0047449277445398294,
+            "median": 0.011349474339316157,
+            "min": 0.003129759308410973,
+            "max": 0.02041932294427884,
+            "n": 20
+          },
+          "gamma": {
+            "mean": 0.0018121366265378635,
+            "std": 0.0019914069505023745,
+            "median": 0.0014112891306384823,
+            "min": 0.0001167322722759323,
+            "max": 0.008697946885637298,
+            "n": 20
+          }
+        },
+        "blink_vs_clean_gt_x1e3": {
+          "delta": 18.200890221188544,
+          "theta": 11.735779388749174,
+          "alpha": 11.636606506110247,
+          "beta": 10.44965901860076,
+          "gamma": 1.8121366265378636
+        },
+        "combined_x1e3": {
+          "delta": 9.100445110594272,
+          "theta": 5.867889694374587,
+          "alpha": 5.818303253055124,
+          "beta": 5.22482950930038,
+          "gamma": 0.9060683132689318
+        }
+      }
+    },
+    "controlled_band_ablation": {
+      "attenuate_50pct": {
+        "delta": {
+          "mean": 0.01472299966341974,
+          "std": 0.007067353495311052,
+          "median": 0.011597392519859917,
+          "min": 0.007353305832766388,
+          "max": 0.03374957577344839,
+          "n": 20
+        },
+        "theta": {
+          "mean": 0.010890718508061208,
+          "std": 0.0039021853487934918,
+          "median": 0.010242932308305863,
+          "min": 0.004907252135341822,
+          "max": 0.01977137535849527,
+          "n": 20
+        },
+        "alpha": {
+          "mean": 0.022394145995098657,
+          "std": 0.005238286375076265,
+          "median": 0.022569866102342406,
+          "min": 0.011265558714728119,
+          "max": 0.02996643234447771,
+          "n": 20
+        },
+        "beta": {
+          "mean": 0.018508271990621893,
+          "std": 0.004734763583554395,
+          "median": 0.01763866986179946,
+          "min": 0.010044035532964957,
+          "max": 0.028050580992849072,
+          "n": 20
+        },
+        "gamma": {
+          "mean": 0.012295129857068121,
+          "std": 0.0066306665092774175,
+          "median": 0.0097610827584248,
+          "min": 0.0048132545066512655,
+          "max": 0.02727213834022657,
+          "n": 20
+        }
+      },
+      "attenuate_100pct": {
+        "delta": {
+          "mean": 0.05809716658735644,
+          "std": 0.03917068298612206,
+          "median": 0.04465207781582914,
+          "min": 0.021937649064288633,
+          "max": 0.17505859357193587,
+          "n": 20
+        },
+        "theta": {
+          "mean": 0.037154124071662124,
+          "std": 0.015793149830175778,
+          "median": 0.033946375148852403,
+          "min": 0.01720200960480811,
+          "max": 0.08994509870118361,
+          "n": 20
+        },
+        "alpha": {
+          "mean": 0.11336672534488387,
+          "std": 0.03212685899964399,
+          "median": 0.11750265313019737,
+          "min": 0.050711145692091564,
+          "max": 0.17680138977470483,
+          "n": 20
+        },
+        "beta": {
+          "mean": 0.06126363539451166,
+          "std": 0.018294435880588197,
+          "median": 0.05701969395847961,
+          "min": 0.031973508930484895,
+          "max": 0.10121413370043819,
+          "n": 20
+        },
+        "gamma": {
+          "mean": 0.021352264539735506,
+          "std": 0.010586693542532022,
+          "median": 0.017960888812329878,
+          "min": 0.009418016504044724,
+          "max": 0.042565547271441906,
+          "n": 20
+        }
+      },
+      "attenuate_100pct_x1e3": {
+        "delta": 58.09716658735644,
+        "theta": 37.154124071662125,
+        "alpha": 113.36672534488387,
+        "beta": 61.26363539451167,
+        "gamma": 21.352264539735504
+      },
+      "dominant_intrinsic_sensitivity_band": "alpha"
+    },
+    "band_power_error_vs_latent_drift_correlation": {
+      "n_method_patch_pairs": 800,
+      "per_band": {
+        "delta": {
+          "pearson_r": 0.480756284445739,
+          "pearson_p": 1.67173930584887e-47,
+          "spearman_rho": 0.7844711408653522,
+          "spearman_p": 9.48103048436866e-168
+        },
+        "theta": {
+          "pearson_r": 0.49226332567369024,
+          "pearson_p": 4.688563872692998e-50,
+          "spearman_rho": 0.7366016149415375,
+          "spearman_p": 1.1171808998419172e-137
+        },
+        "alpha": {
+          "pearson_r": 0.5606617244266003,
+          "pearson_p": 2.0321033909709198e-67,
+          "spearman_rho": 0.7371913273533186,
+          "spearman_p": 5.2265878601239245e-138
+        },
+        "beta": {
+          "pearson_r": 0.39584484857279767,
+          "pearson_p": 2.0829082030769556e-31,
+          "spearman_rho": 0.6042921201053003,
+          "spearman_p": 8.496075844922653e-81
+        },
+        "gamma": {
+          "pearson_r": 0.3061324646246141,
+          "pearson_p": 8.091818139783743e-19,
+          "spearman_rho": 0.5573297214493037,
+          "spearman_p": 1.7758537511922035e-66
+        }
+      },
+      "dominant_correlated_band": "delta"
+    }
+  }
+}

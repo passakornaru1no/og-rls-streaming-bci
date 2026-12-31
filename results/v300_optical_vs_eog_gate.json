@@ -1,0 +1,852 @@
+{
+  "schema_version": "3.0.0",
+  "experiment": "v300_optical_vs_eog_threshold_gate_ablation",
+  "generated_utc": "2026-12-21T19:30:59Z",
+  "is_real_ubm": true,
+  "zero_nan_verified": true,
+  "encoder_provenance": {
+    "encoder_backend": "facebook/universal-brain-base",
+    "is_real_ubm": true,
+    "ubm_attempt_error": null,
+    "hf_repo_id": "facebook/universal-brain-base",
+    "hf_revision": "821039809dcd3560e2524cf76dc14017cc3c4e32",
+    "safetensors_sha256": "43ff00ec3aa96ea2756def8be94512de01d24df99c53ed02903253e7ef3aad83",
+    "safetensors_size_bytes": 521567528,
+    "config_present": true,
+    "architecture": "ConvStackPatchCnn (4x Conv1d+GroupNorm+GELU -> Linear 256->768) + 3D MNI305 Fourier ChannelPositionEmbeddings + TimeInSeconds (center=0.25s) + EEG modality embedding + 4 register tokens + 12-layer TitanTransformer (d=768, h=12, SwiGLU=2048, RMSNorm, non-causal SDPA)",
+    "embedding_dim": 768,
+    "pooling": "mean over 64 spatial channel tokens per 0.5 s patch",
+    "input_formatting": {
+      "target_fs_hz": 200.0,
+      "patch_duration_sec": 0.5,
+      "samples_per_patch_500hz": 250,
+      "samples_per_patch_200hz": 100,
+      "resampling": "per-patch polyphase resample_poly(up=2, down=5) from 500 Hz to 200 Hz",
+      "scaling": "per-channel RobustScaler (median/IQR) calibrated on clean/fixation reference, clipped to [-20, +20]",
+      "channel_coordinates": "64-ch standard 10-10 MNI305 RAS coordinates in metres (R=0.085 m)"
+    },
+    "torch_version": "2.16.0+cpu",
+    "torch_num_threads": 2,
+    "load_time_sec": 3.1129931770265102,
+    "loaded_eeg_tensors": 132,
+    "total_checkpoint_tensors": 194,
+    "active_eeg_encoder_params": 85371520,
+    "total_multimodal_checkpoint_params": 130386368
+  },
+  "gate_definitions": {
+    "optical_gate": {
+      "pipeline_key": "event_gated_og_rls",
+      "trigger_modality": "Purely optical eye-tracker blink flag (zero EEG leakage)",
+      "subtraction_reference": "7-D front-end-conditioned optical reference",
+      "algorithmic_latency_ms": 80.0,
+      "causal_ring_buffer_samples": 40
+    },
+    "eog_threshold_gate": {
+      "pipeline_key": "eog_threshold_og_rls",
+      "trigger_modality": "Strictly causal peri-ocular EEG (Fp1/Fp2 mean, 0.5-8 Hz 2nd-order Butterworth envelope, trailing 5 s MAD-normalized hysteresis threshold)",
+      "subtraction_reference": "Identical 7-D front-end-conditioned optical reference (isolating gating mechanism)",
+      "algorithmic_latency_ms": 0.0,
+      "causal_ring_buffer_samples": 0
+    }
+  },
+  "semi_synthetic": {
+    "data_tier": "deterministic_semi_synthetic_ground_truth",
+    "n_trials": 20,
+    "seeds": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119
+    ],
+    "duration_sec_per_trial": 45.0,
+    "sampling_rate_hz": 500.0,
+    "empirical_time_fractions": {
+      "w_quiet": {
+        "mean": 0.48678762243989315,
+        "std": 0.0017990639219725628,
+        "median": 0.4857524487978629,
+        "min": 0.4857524487978629,
+        "max": 0.49207479964381123,
+        "n": 20
+      },
+      "w_blink": {
+        "mean": 0.10908281389136243,
+        "std": 0.0,
+        "median": 0.10908281389136243,
+        "min": 0.10908281389136243,
+        "max": 0.10908281389136243,
+        "n": 20
+      },
+      "w_tail": {
+        "mean": 0.4041295636687445,
+        "std": 0.0017990639219725771,
+        "median": 0.40516473731077474,
+        "min": 0.39884238646482634,
+        "max": 0.40516473731077474,
+        "n": 20
+      },
+      "mean_sum_check": 1.0
+    },
+    "patch_counts": {
+      "quiet_fixation": 60,
+      "blink_core": 60,
+      "tail_early": 40,
+      "tail_late": 40
+    },
+    "optical_gate": {
+      "signal_metrics": {
+        "frontal_quiet_distortion_pct": {
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 20
+        },
+        "frontal_quiet_rmse_uv": {
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 20
+        },
+        "all64_quiet_distortion_pct": {
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 20
+        },
+        "frontal_core_rmse_uv": {
+          "mean": 5.37601015365014,
+          "std": 0.43595085274968176,
+          "median": 5.3313604762228195,
+          "min": 4.508610529830645,
+          "max": 6.187573922176352,
+          "n": 20
+        },
+        "frontal_core_att_db": {
+          "mean": 14.107182929811469,
+          "std": 0.7326724429679056,
+          "median": 14.192678282020273,
+          "min": 12.798439085848104,
+          "max": 15.706122389172648,
+          "n": 20
+        },
+        "frontal_tail_rmse_uv": {
+          "mean": 3.5852344225734862,
+          "std": 0.43248622030389616,
+          "median": 3.5182021663857292,
+          "min": 2.6047833583803706,
+          "max": 4.290559988682893,
+          "n": 20
+        },
+        "frontal_tail_att_db": {
+          "mean": 7.940930712823234,
+          "std": 1.3055064626562476,
+          "median": 7.752563883944137,
+          "min": 5.768362381674138,
+          "max": 10.392692286429789,
+          "n": 20
+        },
+        "frontal_boundary_jump_uv": {
+          "mean": 1.5727838421680487,
+          "std": 0.0874741542133763,
+          "median": 1.5443445227491037,
+          "min": 1.4537602718482245,
+          "max": 1.7487765309612275,
+          "n": 20
+        },
+        "active_filter_duty_cycle_pct": {
+          "mean": 32.28072128227961,
+          "std": 2.8863337651006673,
+          "median": 32.693677649154054,
+          "min": 27.23953695458593,
+          "max": 37.3820124666073,
+          "n": 20
+        }
+      },
+      "ubm_metrics": {
+        "quiet_vs_raw_bp": {
+          "mean": 1.0,
+          "std": 0.0,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 20
+        },
+        "quiet_vs_clean_gt": {
+          "mean": 0.9998529105608276,
+          "std": 7.329425680265609e-05,
+          "median": 0.9998573559611907,
+          "min": 0.9996030744713257,
+          "max": 0.9999381335101477,
+          "n": 20
+        },
+        "blink_core_vs_clean_gt": {
+          "mean": 0.9579200738190099,
+          "std": 0.01078596636667347,
+          "median": 0.9579329330662585,
+          "min": 0.9396295185440345,
+          "max": 0.974341312002966,
+          "n": 20
+        },
+        "tail_combined_vs_clean_gt": {
+          "mean": 0.9957580136428372,
+          "std": 0.00394765100542628,
+          "median": 0.9961470882033419,
+          "min": 0.9802647911916483,
+          "max": 0.99916068153783,
+          "n": 20
+        },
+        "session_weighted_vs_clean_gt": {
+          "mean": 0.9936278722804415,
+          "std": 0.002037354650472604,
+          "median": 0.9937056909132689,
+          "min": 0.9872669211061014,
+          "max": 0.9965575107072108,
+          "n": 20
+        },
+        "quiet_max_abs_emb_diff_vs_raw": {
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 20
+        }
+      },
+      "gate_detection_metrics": {
+        "quiet_fp_rate_pct": {
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 20
+        },
+        "blink_recall": {
+          "mean": 1.0,
+          "std": 0.0,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 20
+        },
+        "blink_precision": {
+          "mean": 1.0,
+          "std": 0.0,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 20
+        },
+        "blink_f1": {
+          "mean": 1.0,
+          "std": 0.0,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 20
+        }
+      }
+    },
+    "eog_threshold_gate": {
+      "signal_metrics": {
+        "frontal_quiet_distortion_pct": {
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 20
+        },
+        "frontal_quiet_rmse_uv": {
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 20
+        },
+        "all64_quiet_distortion_pct": {
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 20
+        },
+        "frontal_core_rmse_uv": {
+          "mean": 17.10994548617756,
+          "std": 0.5986823479348997,
+          "median": 16.98262309100722,
+          "min": 16.17333853452748,
+          "max": 18.224267962244394,
+          "n": 20
+        },
+        "frontal_core_att_db": {
+          "mean": 4.02875112970412,
+          "std": 0.3449866052783397,
+          "median": 3.9995584529733543,
+          "min": 3.5087902441731407,
+          "max": 4.760472282457263,
+          "n": 20
+        },
+        "frontal_tail_rmse_uv": {
+          "mean": 2.7547624422298886,
+          "std": 0.22874549926493,
+          "median": 2.721862926501104,
+          "min": 2.394477417431198,
+          "max": 3.1768693291695658,
+          "n": 20
+        },
+        "frontal_tail_att_db": {
+          "mean": 10.195251846774095,
+          "std": 0.6761110394125246,
+          "median": 10.303862516355203,
+          "min": 8.688499279663064,
+          "max": 11.263924047839334,
+          "n": 20
+        },
+        "frontal_boundary_jump_uv": {
+          "mean": 1.5435924647811279,
+          "std": 0.13366331626486164,
+          "median": 1.5687160959169812,
+          "min": 1.3237399416186588,
+          "max": 1.7192357164570473,
+          "n": 20
+        },
+        "active_filter_duty_cycle_pct": {
+          "mean": 37.57502226179876,
+          "std": 0.2580197115968041,
+          "median": 37.55120213713268,
+          "min": 37.15048975957257,
+          "max": 38.19679430097952,
+          "n": 20
+        }
+      },
+      "ubm_metrics": {
+        "quiet_vs_raw_bp": {
+          "mean": 1.0,
+          "std": 0.0,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 20
+        },
+        "quiet_vs_clean_gt": {
+          "mean": 0.9998529105608276,
+          "std": 7.329425680265609e-05,
+          "median": 0.9998573559611907,
+          "min": 0.9996030744713257,
+          "max": 0.9999381335101477,
+          "n": 20
+        },
+        "blink_core_vs_clean_gt": {
+          "mean": 0.9111990405602383,
+          "std": 0.013212450109905101,
+          "median": 0.9137836711655063,
+          "min": 0.8845136379600316,
+          "max": 0.9393909641880333,
+          "n": 20
+        },
+        "tail_combined_vs_clean_gt": {
+          "mean": 0.9899754719098507,
+          "std": 0.005248226387244035,
+          "median": 0.9906363953952151,
+          "min": 0.9763264557628069,
+          "max": 0.9969843493776378,
+          "n": 20
+        },
+        "session_weighted_vs_clean_gt": {
+          "mean": 0.9861960529236662,
+          "std": 0.002314041087549115,
+          "median": 0.9863209742088257,
+          "min": 0.9812261664182174,
+          "max": 0.9893740941634939,
+          "n": 20
+        },
+        "quiet_max_abs_emb_diff_vs_raw": {
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 20
+        }
+      },
+      "gate_detection_metrics": {
+        "quiet_fp_rate_pct": {
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 20
+        },
+        "blink_recall": {
+          "mean": 1.0,
+          "std": 0.0,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 20
+        },
+        "blink_precision": {
+          "mean": 0.9444828452545844,
+          "std": 0.03811989727644231,
+          "median": 0.9534632034632035,
+          "min": 0.88,
+          "max": 1.0,
+          "n": 20
+        },
+        "blink_f1": {
+          "mean": 0.9710726997548462,
+          "std": 0.020203129354122853,
+          "median": 0.9761769710720363,
+          "min": 0.9361702127659575,
+          "max": 1.0,
+          "n": 20
+        }
+      }
+    }
+  },
+  "real_eegeyenet": {
+    "data_tier": "real_open_access_eegeyenet",
+    "cohort_provenance": {
+      "total_downloaded_files": 25,
+      "excluded_duplicate_subject_ids": [
+        "AH1"
+      ],
+      "n_unique_subjects_fixation": 24,
+      "n_blink_bearing_subjects": 23,
+      "zero_blink_subject_ids": [
+        "AE8"
+      ]
+    },
+    "empirical_time_fractions": {
+      "w_quiet": {
+        "mean": 0.8257485733710453,
+        "std": 0.17969269238860328,
+        "median": 0.8768707743537947,
+        "min": 0.2597317738536681,
+        "max": 1.0,
+        "n": 24
+      },
+      "w_blink": {
+        "mean": 0.039934831901310364,
+        "std": 0.040222548911406336,
+        "median": 0.02823136943124442,
+        "min": 0.0,
+        "max": 0.165607592662169,
+        "n": 24
+      },
+      "w_tail": {
+        "mean": 0.1343165947276443,
+        "std": 0.13963603537418254,
+        "median": 0.09489785621496093,
+        "min": 0.0,
+        "max": 0.5746606334841629,
+        "n": 24
+      },
+      "mean_sum_check": 1.0
+    },
+    "patch_counts": {
+      "quiet_fixation": 72,
+      "blink_core": 56,
+      "tail_early": 39,
+      "tail_late": 40
+    },
+    "optical_gate": {
+      "signal_metrics": {
+        "frontal_quiet_distortion_pct": {
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 24
+        },
+        "frontal_quiet_rmse_uv": {
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 24
+        },
+        "all64_quiet_distortion_pct": {
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 24
+        },
+        "active_filter_duty_cycle_pct": {
+          "mean": 7.013166020837322,
+          "std": 6.540427308898474,
+          "median": 5.772148542110315,
+          "min": 0.4337404405889739,
+          "max": 25.72978094320205,
+          "n": 24
+        },
+        "frontal_blink_to_fix_rms_ratio": {
+          "mean": 1.390551546674637,
+          "std": 0.7030947766670484,
+          "median": 1.2203202383236846,
+          "min": 0.7711078111240235,
+          "max": 4.259501707088864,
+          "n": 23
+        },
+        "frontal_tail_to_fix_rms_ratio": {
+          "mean": 1.1947143260106858,
+          "std": 0.410088504279015,
+          "median": 1.1218371291540752,
+          "min": 0.7797138804611088,
+          "max": 2.9094063871138465,
+          "n": 23
+        },
+        "frontal_core_rms_reduction_db": {
+          "mean": 6.261059483854347,
+          "std": 2.2259154138027077,
+          "median": 6.344930408748146,
+          "min": 0.6394137067945067,
+          "max": 10.010402438987091,
+          "n": 23
+        },
+        "frontal_tail_rms_reduction_db": {
+          "mean": 1.037794577977087,
+          "std": 1.3947595586895285,
+          "median": 0.8017291286840842,
+          "min": -1.1543915552806485,
+          "max": 6.045055496781849,
+          "n": 23
+        },
+        "frontal_boundary_jump_uv": {
+          "mean": 3.3001738558523157,
+          "std": 1.7871770970567145,
+          "median": 2.768963749196724,
+          "min": 1.525635611658904,
+          "max": 8.876636866029603,
+          "n": 23
+        }
+      },
+      "ubm_metrics": {
+        "quiet_vs_raw_bp": {
+          "mean": 1.0,
+          "std": 0.0,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 24
+        },
+        "session_weighted_ubm_cosine": {
+          "mean": 0.9893484017466975,
+          "std": 0.0108998105635455,
+          "median": 0.9943095764119897,
+          "min": 0.957500921532942,
+          "max": 1.0,
+          "n": 24
+        },
+        "quiet_max_abs_emb_diff_vs_raw": {
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 24
+        },
+        "blink_core_vs_fix_centroid": {
+          "mean": 0.9233784424229998,
+          "std": 0.02383848802072863,
+          "median": 0.9274458502346722,
+          "min": 0.8613506537696253,
+          "max": 0.9535969000070855,
+          "n": 23
+        },
+        "tail_combined_vs_fix_centroid": {
+          "mean": 0.9399386886949818,
+          "std": 0.01794121300310169,
+          "median": 0.9456362238293683,
+          "min": 0.9028900185789769,
+          "max": 0.9620402135191488,
+          "n": 23
+        },
+        "session_weighted_ubm_cosine_blink_subjs": {
+          "mean": 0.9888852887791625,
+          "std": 0.010900678833659989,
+          "median": 0.993521788850321,
+          "min": 0.957500921532942,
+          "max": 0.9992799799241956,
+          "n": 23
+        }
+      },
+      "gate_detection_metrics": {
+        "quiet_fp_rate_pct": {
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 24
+        },
+        "blink_recall": {
+          "mean": 1.0,
+          "std": 0.0,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 23
+        },
+        "blink_precision": {
+          "mean": 0.9475296780237209,
+          "std": 0.10795294332051937,
+          "median": 1.0,
+          "min": 0.6,
+          "max": 1.0,
+          "n": 23
+        },
+        "blink_f1": {
+          "mean": 0.9695823710001403,
+          "std": 0.06565850893952628,
+          "median": 1.0,
+          "min": 0.7499999999999999,
+          "max": 1.0,
+          "n": 23
+        }
+      }
+    },
+    "eog_threshold_gate": {
+      "signal_metrics": {
+        "frontal_quiet_distortion_pct": {
+          "mean": 2.5942936134897296,
+          "std": 2.4844764308695755,
+          "median": 1.734652441112456,
+          "min": 0.0,
+          "max": 8.945586088865799,
+          "n": 24
+        },
+        "frontal_quiet_rmse_uv": {
+          "mean": 2.3517390204622184,
+          "std": 1.5836335241377284,
+          "median": 2.3565518006842066,
+          "min": 0.0,
+          "max": 6.350776179936027,
+          "n": 24
+        },
+        "all64_quiet_distortion_pct": {
+          "mean": 1.3024800861866137,
+          "std": 1.3418289047887284,
+          "median": 0.8434920435304786,
+          "min": 0.0,
+          "max": 4.846199802742225,
+          "n": 24
+        },
+        "active_filter_duty_cycle_pct": {
+          "mean": 14.136666519255883,
+          "std": 11.003564161761844,
+          "median": 11.198404485266458,
+          "min": 1.8150162550267321,
+          "max": 46.28779587369522,
+          "n": 24
+        },
+        "frontal_blink_to_fix_rms_ratio": {
+          "mean": 1.6922577616074859,
+          "std": 0.4939157743208688,
+          "median": 1.6133387026051833,
+          "min": 0.8576767228142577,
+          "max": 3.2525470475068774,
+          "n": 23
+        },
+        "frontal_tail_to_fix_rms_ratio": {
+          "mean": 0.9385458148241053,
+          "std": 0.20832681598044755,
+          "median": 0.9181032372369846,
+          "min": 0.6604918095907298,
+          "max": 1.6815095757801222,
+          "n": 23
+        },
+        "frontal_core_rms_reduction_db": {
+          "mean": 4.212374659028167,
+          "std": 1.215157193021189,
+          "median": 4.10148211581701,
+          "min": 2.2653557815730645,
+          "max": 6.471274684460301,
+          "n": 23
+        },
+        "frontal_tail_rms_reduction_db": {
+          "mean": 2.9800104578303275,
+          "std": 2.4274558486742404,
+          "median": 2.6997442930418742,
+          "min": -0.34386967809210167,
+          "max": 10.964448503590889,
+          "n": 23
+        },
+        "frontal_boundary_jump_uv": {
+          "mean": 3.39639853172213,
+          "std": 1.5170027595300333,
+          "median": 2.9030770870785387,
+          "min": 1.588534464013672,
+          "max": 7.202567651805013,
+          "n": 23
+        }
+      },
+      "ubm_metrics": {
+        "quiet_vs_raw_bp": {
+          "mean": 0.9993069728491917,
+          "std": 0.0023476304630815114,
+          "median": 1.0,
+          "min": 0.9912321568868966,
+          "max": 1.0,
+          "n": 24
+        },
+        "session_weighted_ubm_cosine": {
+          "mean": 0.9874127455800018,
+          "std": 0.012518531304303545,
+          "median": 0.9922587656817661,
+          "min": 0.9503203075685194,
+          "max": 1.0,
+          "n": 24
+        },
+        "quiet_max_abs_emb_diff_vs_raw": {
+          "mean": 0.0344184935092926,
+          "std": 0.11257444114982959,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.42565420269966125,
+          "n": 24
+        },
+        "blink_core_vs_fix_centroid": {
+          "mean": 0.89663323294096,
+          "std": 0.03256964773307218,
+          "median": 0.9016905216351248,
+          "min": 0.8238935946591509,
+          "max": 0.955974539035993,
+          "n": 23
+        },
+        "tail_combined_vs_fix_centroid": {
+          "mean": 0.9401140142412526,
+          "std": 0.016802413322154285,
+          "median": 0.9431418839446326,
+          "min": 0.9030401552136944,
+          "max": 0.9638711779719695,
+          "n": 23
+        },
+        "session_weighted_ubm_cosine_blink_subjs": {
+          "mean": 0.9868654736486974,
+          "std": 0.012502882892133723,
+          "median": 0.9914607809582481,
+          "min": 0.9503203075685194,
+          "max": 0.99899198398531,
+          "n": 23
+        }
+      },
+      "gate_detection_metrics": {
+        "quiet_fp_rate_pct": {
+          "mean": 0.8829292863891413,
+          "std": 0.7610244452419833,
+          "median": 0.8462328901377019,
+          "min": 0.0,
+          "max": 2.279263495421639,
+          "n": 24
+        },
+        "blink_recall": {
+          "mean": 0.9534214723208462,
+          "std": 0.12480516214431485,
+          "median": 1.0,
+          "min": 0.42857142857142855,
+          "max": 1.0,
+          "n": 23
+        },
+        "blink_precision": {
+          "mean": 0.5138653700888124,
+          "std": 0.266062079025209,
+          "median": 0.48484848484848486,
+          "min": 0.09090909090909091,
+          "max": 0.963855421686747,
+          "n": 23
+        },
+        "blink_f1": {
+          "mean": 0.6205992774144573,
+          "std": 0.24391310409891453,
+          "median": 0.6265356265356264,
+          "min": 0.16666666666666669,
+          "max": 0.9646856158484065,
+          "n": 23
+        }
+      }
+    }
+  },
+  "pi5_latency_comparison": {
+    "platform": {
+      "machine": "aarch64",
+      "system": "Linux",
+      "cpu_model": "Raspberry Pi 5 Model B Rev 1.1",
+      "cpu_count_logical": 4,
+      "python_version": "3.11.18",
+      "numpy_version": "2.4.6",
+      "scipy_version": "1.17.1"
+    },
+    "optical_gate": {
+      "latency": {
+        "n_samples": 20000,
+        "mean_us": 20.829,
+        "median_us": 11.703,
+        "p95_us": 58.574,
+        "p99_us": 73.8524,
+        "max_us": 1649.267,
+        "sample_budget_us": 2000.0,
+        "headroom_factor_mean": 96.02,
+        "headroom_factor_p99": 27.08,
+        "meets_realtime_budget_p99": true
+      },
+      "state_memory_bytes": {
+        "rls_w_bytes": 3584,
+        "rls_p_bytes": 392,
+        "rls_w_and_p_bytes": 3976,
+        "ring_buffer_bytes": 23177,
+        "filter_zi_bytes": 0,
+        "total_state_bytes": 27153
+      },
+      "algorithmic_delay_ms": 80.0,
+      "active_filter_duty_cycle_profile_pct": 34.86,
+      "notes": "Proposed OGRLSTail (80 ms causal FIFO + decoupled dual-switch + 25 ms cosine taper)."
+    },
+    "eog_threshold_gate": {
+      "latency": {
+        "n_samples": 20000,
+        "mean_us": 103.4092,
+        "median_us": 87.4635,
+        "p95_us": 172.1129,
+        "p99_us": 235.545,
+        "max_us": 812.578,
+        "sample_budget_us": 2000.0,
+        "headroom_factor_mean": 19.34,
+        "headroom_factor_p99": 8.49,
+        "meets_realtime_budget_p99": true
+      },
+      "algorithmic_delay_ms": 0.0,
+      "notes": "0 ms causal Fp1/Fp2 MAD-threshold electrical gate driving decoupled OG-RLS."
+    }
+  }
+}

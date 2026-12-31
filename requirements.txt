@@ -1,0 +1,9 @@
+# Core v2 (EEG EDI -> LSL + Pupil Capture ZeroMQ -> LSL)
+numpy>=1.26.0
+pylsl>=1.16.0
+pyzmq>=26.0.0
+msgpack>=1.0.8
+
+# Optional DSP / Filter Layer (Layer 4 — works directly on LSL NumPy arrays!)
+scipy>=1.12.0
+brainflow>=5.12.0
